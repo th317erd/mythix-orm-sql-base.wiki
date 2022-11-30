@@ -6,7 +6,7 @@
  support to all other Mythix ORM SQL connections.
 
 
-#### **<a name="property-DefaultQueryGenerator"></a>static property `SQLConnectionBase::DefaultQueryGenerator` = `SQLQueryGeneratorBase`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-connection-base.js#L26)
+### **<a name="property-DefaultQueryGenerator"></a>static property `SQLConnectionBase::DefaultQueryGenerator` = `SQLQueryGeneratorBase`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-connection-base.js#L26)
 
 
 
