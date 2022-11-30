@@ -32,6 +32,7 @@ The low-level DB interface for escaping a
 
  **Arguments**:
   * `value`: `any`
+
        The value to escape. This could be a number, a boolean,
             a string, or anything else that can be provided to your
             specific database.
@@ -60,6 +61,7 @@ Low-level database method for escaping an identifier.
 
  **Arguments**:
   * `value`: `string`
+
        The identifier to escape.
 
  **Return value**: `string`
@@ -76,8 +78,10 @@ This method will take a `{ rows: Array<any>; columns: Array<string>; }` result f
 
  **Arguments**:
   * `queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine)
+
        The query engine that was used to generate the `SELECT` statement that returned these results.
   * `result`: `{ rows: Array<any>; columns: Array<string>; }`
+
        The results as returned by the database, used to build the data map to later construct model instances.
 
  **Return value**: `{ [key: string]: Array<object> }`
@@ -102,10 +106,13 @@ Take the result from a [SQLConnectionBase.buildModelDataMapFromSelectResults](./
 
  **Arguments**:
   * `queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine)
+
        The query engine that was used to generate the `SELECT` statement that returned these results.
   * `modelDataMap`: `{ [key: string]: Array<object> }`
+
        The result from a call to [SQLConnectionBase.buildModelDataMapFromSelectResults](./SQLConnectionBase#method-buildModelDataMapFromSelectResults).
   * `callback`?: (RootModel: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model), model: [Model](https://github.com/th317erd/mythix-orm/wiki/Model)) => [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
        A callback that is called for each *root model* instance created from the provided `modelDataMap`.
             Sub-models, or other models projected for the operation will not be passed through this callback.
             Only instances of the "root model" (or "target model") of the query will be passed through this
@@ -132,8 +139,10 @@ Create the table/bucket defined by `Model`.
 
  **Arguments**:
   * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
        The model that defines the table to be created.
   * `options`?: `object`
+
        Though these options can be database specific, they are commonly just
             the following options.
             | Option | Type | Default Value | Description |
@@ -156,8 +165,10 @@ Drop the table/bucket defined by `Model`.
 
  **Arguments**:
   * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
        The model that defines the table to be dropped.
   * `options`?: `object`
+
        Though these options can be database specific, they are commonly just
             the following options.
             | Option | Type | Default Value | Description |
@@ -177,6 +188,7 @@ For databases that support it, enable or disable foreign key constraints.
 
  **Arguments**:
   * `enable`: `boolean`
+
        If `true`, enable foreign key constraints in the underlying database, otherwise
             disable foreign key constraints in the underlying database.
 
@@ -190,6 +202,7 @@ Given a `Map` from a projection field-set, find all matching
 
  **Arguments**:
   * `projectionFieldMap`: `Map<string, string>`
+
        A set of projected fields, as a `Map`. This `Map` will usually be generated
             by SQLQueryGeneratorBase.getProjectedFields. The `Map` is expected
             to have fully qualified field names and expanded literal strings as keys, with
@@ -231,6 +244,7 @@ Parse the database-specific return value for an
 
  **Arguments**:
   * `queryResult`: `any`
+
        The raw database response for an `UPDATE` or `DELETE` statement.
 
  **Return value**: `number`
@@ -250,6 +264,7 @@ Prepare an array of values for use in an `IN` statement.
 
  **Arguments**:
   * `array`: `Array<any>`
+
        The array to flatten, filter, and remove duplicates from.
 
  **Return value**: `Array<any>`
@@ -270,6 +285,7 @@ Convert the raw `{ rows: Array<any>; columns: Array<string>; }` results
 
  **Arguments**:
   * `result`: `{ rows: Array<any>; columns: Array<string>; }`
+
        The raw results as returned by the database.
 
  **Return value**: `Array<object>`
@@ -291,10 +307,13 @@ Take the `{ rows: Array<any>; columns: Array<string>; }` result from
 
  **Arguments**:
   * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
        The model class of the array of `storedModels` that are being operated upon.
   * `storedModels`: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)>
+
        The models that were just persisted.
   * `results`: `{ rows: Array<any>; columns: Array<string>; }`
+
        The raw results from the database, used to update all persisted models.
 
  **Return value**: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)>
