@@ -23,22 +23,23 @@ The low-level DB interface for escaping a
  fallback when a connection doesn't provide its
  own, but each connection should provide its own
  when it is able.
->
-> **Notes**:
->   * This method escapes "values" that are given in
+
+ **Notes**:
+   * This method escapes "values" that are given in
    the underlying query language of the database.
    To escape identifiers, use the ConnectionBase._escapeID
    instead.
->
-> **Arguments**:
->  * `value`: `any`
->      > The value to escape. This could be a number, a boolean,
->      >      a string, or anything else that can be provided to your
->      >      specific database.
->
-> **Return value**: `string`
->  > The value provided, escaped for the specific
->  > underlying database driver.
+
+ **Arguments**:
+  * `value`: `any`
+       The value to escape. This could be a number, a boolean,
+            a string, or anything else that can be provided to your
+            specific database.
+
+ **Return value**: `string`
+
+   The value provided, escaped for the specific
+   underlying database driver.
 
 
 <br>
@@ -56,13 +57,14 @@ Low-level database method for escaping an identifier.
  `escapeId` method, finally re-joining the parts with a period `.` character.
 
  The extra processing is to allow for already escaped identifiers to not be double-escaped.
->
-> **Arguments**:
->  * `value`: `string`
->      > The identifier to escape.
->
-> **Return value**: `string`
->  > The provided identifier, escaped for the underlying database.
+
+ **Arguments**:
+  * `value`: `string`
+       The identifier to escape.
+
+ **Return value**: `string`
+
+   The provided identifier, escaped for the underlying database.
 
 
 <br>
@@ -71,23 +73,24 @@ Low-level database method for escaping an identifier.
 This method will take a `{ rows: Array<any>; columns: Array<string>; }` result from
  a `SELECT` statement, and build a map of model data and sub-model data
  to be later turned into model instances by [SQLConnectionBase.buildModelsFromModelDataMap](./SQLConnectionBase#method-buildModelsFromModelDataMap).
->
-> **Arguments**:
->  * `queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine)
->      > The query engine that was used to generate the `SELECT` statement that returned these results.
->  * `result`: `{ rows: Array<any>; columns: Array<string>; }`
->      > The results as returned by the database, used to build the data map to later construct model instances.
->
-> **Return value**: `{ [key: string]: Array<object> }`
->  > Return `result` from the database, mapped to the models that were projected. Each key in
->  > this object will be a model name, and each value an array of model attributes. The model
->  > attributes in each array of models represents a model instance that will be created later
->  > using these attributes. There is a special key `Symbol.for('@_mythix/orm-sql-base/SQLConnectionBase/ModelRelations')`
->  > that can be present on any object of model attributes (a model). This special key--if present--will be
->  > another mapped object that represents "sub-models" that are "owned" by the model that has this
->  > special key. This is used when projecting and loading "related models" during a load operation.
->
-> **See also**: [SQLConnectionBase.buildModelsFromModelDataMap](./SQLConnectionBase#method-buildModelsFromModelDataMap)
+
+ **Arguments**:
+  * `queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine)
+       The query engine that was used to generate the `SELECT` statement that returned these results.
+  * `result`: `{ rows: Array<any>; columns: Array<string>; }`
+       The results as returned by the database, used to build the data map to later construct model instances.
+
+ **Return value**: `{ [key: string]: Array<object> }`
+
+   Return `result` from the database, mapped to the models that were projected. Each key in
+   this object will be a model name, and each value an array of model attributes. The model
+   attributes in each array of models represents a model instance that will be created later
+   using these attributes. There is a special key `Symbol.for('@_mythix/orm-sql-base/SQLConnectionBase/ModelRelations')`
+   that can be present on any object of model attributes (a model). This special key--if present--will be
+   another mapped object that represents "sub-models" that are "owned" by the model that has this
+   special key. This is used when projecting and loading "related models" during a load operation.
+
+ **See also**: [SQLConnectionBase.buildModelsFromModelDataMap](./SQLConnectionBase#method-buildModelsFromModelDataMap)
 
 
 
@@ -96,24 +99,25 @@ This method will take a `{ rows: Array<any>; columns: Array<string>; }` result f
 #### **<a name="method-buildModelsFromModelDataMap"></a>method `SQLConnectionBase::buildModelsFromModelDataMap`(`queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine), `modelDataMap`: `{ [key: string]: Array<object> }`, `callback`?: (RootModel: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model), model: [Model](https://github.com/th317erd/mythix-orm/wiki/Model)) => [Model](https://github.com/th317erd/mythix-orm/wiki/Model)): Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)>** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-connection-base.js#L394)
 Take the result from a [SQLConnectionBase.buildModelDataMapFromSelectResults](./SQLConnectionBase#method-buildModelDataMapFromSelectResults) call
  and instantiate all models defined by the model attribute map.
->
-> **Arguments**:
->  * `queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine)
->      > The query engine that was used to generate the `SELECT` statement that returned these results.
->  * `modelDataMap`: `{ [key: string]: Array<object> }`
->      > The result from a call to [SQLConnectionBase.buildModelDataMapFromSelectResults](./SQLConnectionBase#method-buildModelDataMapFromSelectResults).
->  * `callback`?: (RootModel: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model), model: [Model](https://github.com/th317erd/mythix-orm/wiki/Model)) => [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
->      > A callback that is called for each *root model* instance created from the provided `modelDataMap`.
->      >      Sub-models, or other models projected for the operation will not be passed through this callback.
->      >      Only instances of the "root model" (or "target model") of the query will be passed through this
->      >      callback. This callback **must** return the original model instance provided to it, or an equivalent
->      >      model instance (possibly the same instance modified by the callback).
->
-> **Return value**: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)>
->  > An array of all fully-instantiated "root models" returned from the `SELECT` query, including
->  > any "sub-models" that were loaded along-side them. All models will be marked "clean".
->
-> **See also**: [SQLConnectionBase.buildModelDataMapFromSelectResults](./SQLConnectionBase#method-buildModelDataMapFromSelectResults)
+
+ **Arguments**:
+  * `queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine)
+       The query engine that was used to generate the `SELECT` statement that returned these results.
+  * `modelDataMap`: `{ [key: string]: Array<object> }`
+       The result from a call to [SQLConnectionBase.buildModelDataMapFromSelectResults](./SQLConnectionBase#method-buildModelDataMapFromSelectResults).
+  * `callback`?: (RootModel: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model), model: [Model](https://github.com/th317erd/mythix-orm/wiki/Model)) => [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+       A callback that is called for each *root model* instance created from the provided `modelDataMap`.
+            Sub-models, or other models projected for the operation will not be passed through this callback.
+            Only instances of the "root model" (or "target model") of the query will be passed through this
+            callback. This callback **must** return the original model instance provided to it, or an equivalent
+            model instance (possibly the same instance modified by the callback).
+
+ **Return value**: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)>
+
+   An array of all fully-instantiated "root models" returned from the `SELECT` query, including
+   any "sub-models" that were loaded along-side them. All models will be marked "clean".
+
+ **See also**: [SQLConnectionBase.buildModelDataMapFromSelectResults](./SQLConnectionBase#method-buildModelDataMapFromSelectResults)
 
 
 
@@ -121,58 +125,60 @@ Take the result from a [SQLConnectionBase.buildModelDataMapFromSelectResults](./
 
 #### **<a name="method-createTable"></a>method `SQLConnectionBase::createTable`(`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model), `options`?: `object`): `undefined`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-connection-base.js#L574)
 Create the table/bucket defined by `Model`.
->
-> **Notes**:
->   * Mythix ORM always refers to data-spaces as "tables", even though
+
+ **Notes**:
+   * Mythix ORM always refers to data-spaces as "tables", even though
    they might actually be "buckets" for example for no-SQL databases.
->
-> **Arguments**:
->  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
->      > The model that defines the table to be created.
->  * `options`?: `object`
->      > Though these options can be database specific, they are commonly just
->      >      the following options.
->      > | Option | Type | Default Value | Description |
->      > | ------ | ---- | ------------- | ----------- |
->      > | `ifNotExists` | `boolean` | `false` | Add an `IF NOT EXISTS` clause to the create table statement. |
->
-> **Return value**: `undefined`
->  > This method returns nothing.
+
+ **Arguments**:
+  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+       The model that defines the table to be created.
+  * `options`?: `object`
+       Though these options can be database specific, they are commonly just
+            the following options.
+            | Option | Type | Default Value | Description |
+            | ------ | ---- | ------------- | ----------- |
+            | `ifNotExists` | `boolean` | `false` | Add an `IF NOT EXISTS` clause to the create table statement. |
+
+ **Return value**: `undefined`
+
+   This method returns nothing.
 
 
 <br>
 
 #### **<a name="method-dropTable"></a>method `SQLConnectionBase::dropTable`(`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model), `options`?: `object`): `undefined`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-connection-base.js#L548)
 Drop the table/bucket defined by `Model`.
->
-> **Notes**:
->   * Mythix ORM always refers to data-spaces as "tables", even though
+
+ **Notes**:
+   * Mythix ORM always refers to data-spaces as "tables", even though
    they might actually be "buckets" for example for no-SQL databases.
->
-> **Arguments**:
->  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
->      > The model that defines the table to be dropped.
->  * `options`?: `object`
->      > Though these options can be database specific, they are commonly just
->      >      the following options.
->      > | Option | Type | Default Value | Description |
->      > | ------ | ---- | ------------- | ----------- |
->      > | `ifExists` | `boolean` | `false` | Add an `IF EXISTS` clause to the drop table statement. |
->      > | `cascade` | `boolean` | `true` | Add a `CASCADE` clause to the drop table statement (destroying rows in other tables defined by foreign key constraints). |
->
-> **Return value**: `undefined`
->  > This method returns nothing.
+
+ **Arguments**:
+  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+       The model that defines the table to be dropped.
+  * `options`?: `object`
+       Though these options can be database specific, they are commonly just
+            the following options.
+            | Option | Type | Default Value | Description |
+            | ------ | ---- | ------------- | ----------- |
+            | `ifExists` | `boolean` | `false` | Add an `IF EXISTS` clause to the drop table statement. |
+            | `cascade` | `boolean` | `true` | Add a `CASCADE` clause to the drop table statement (destroying rows in other tables defined by foreign key constraints). |
+
+ **Return value**: `undefined`
+
+   This method returns nothing.
 
 
 <br>
 
 #### **<a name="method-enableForeignKeyConstraints"></a>method `SQLConnectionBase::enableForeignKeyConstraints`(`enable`: `boolean`)** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-connection-base.js#L525)
 For databases that support it, enable or disable foreign key constraints.
->
-> **Arguments**:
->  * `enable`: `boolean`
->      > If `true`, enable foreign key constraints in the underlying database, otherwise
->      >      disable foreign key constraints in the underlying database.
+
+ **Arguments**:
+  * `enable`: `boolean`
+       If `true`, enable foreign key constraints in the underlying database, otherwise
+            disable foreign key constraints in the underlying database.
 
 
 <br>
@@ -181,20 +187,21 @@ For databases that support it, enable or disable foreign key constraints.
 Given a `Map` from a projection field-set, find all matching
  projected fields through this connection, and return
  them as an array.
->
-> **Arguments**:
->  * `projectionFieldMap`: `Map<string, string>`
->      > A set of projected fields, as a `Map`. This `Map` will usually be generated
->      >      by SQLQueryGeneratorBase.getProjectedFields. The `Map` is expected
->      >      to have fully qualified field names and expanded literal strings as keys, with
->      >      the projected database field (or literal) in database format for values.
->
-> **Return value**: Array<[Field](https://github.com/th317erd/mythix-orm/wiki/Field) | string>
->  > All fields found from the projection `Map`. Any field that wasn't able to be
->  > found on this `connection` will instead just be returned as its raw `string` form.
->  > Any raw strings returned are likely literals, and so couldn't be matched to fields.
->  > However, they may not always be literals, but instead may be a custom field or field
->  > alias that the user requested on the projection.
+
+ **Arguments**:
+  * `projectionFieldMap`: `Map<string, string>`
+       A set of projected fields, as a `Map`. This `Map` will usually be generated
+            by SQLQueryGeneratorBase.getProjectedFields. The `Map` is expected
+            to have fully qualified field names and expanded literal strings as keys, with
+            the projected database field (or literal) in database format for values.
+
+ **Return value**: Array<[Field](https://github.com/th317erd/mythix-orm/wiki/Field) | string>
+
+   All fields found from the projection `Map`. Any field that wasn't able to be
+   found on this `connection` will instead just be returned as its raw `string` form.
+   Any raw strings returned are likely literals, and so couldn't be matched to fields.
+   However, they may not always be literals, but instead may be a custom field or field
+   alias that the user requested on the projection.
 
 
 <br>
@@ -204,9 +211,10 @@ Generate a `SAVEPOINT` name for use in sub-transactions.
  This will generate a UUID v4 ID, and then mutate it so
  that the name is SQL-safe. Finally, it will add an `SP`
  prefix to the `SAVEPOINT` name.
->
-> **Return value**: `string`
->  > A random SQL-safe `SAVEPOINT` name.
+
+ **Return value**: `string`
+
+   A random SQL-safe `SAVEPOINT` name.
 
 
 <br>
@@ -215,18 +223,19 @@ Generate a `SAVEPOINT` name for use in sub-transactions.
 Parse the database-specific return value for an
  `UPDATE` or `DELETE` operation to retrieve the
  number of rows that were updated or deleted.
->
-> **Notes**:
->   * Each database driver should overload this method to
+
+ **Notes**:
+   * Each database driver should overload this method to
    properly parse the results of an `UPDATE` or `DELETE`
    statement to return the number of rows affected.
->
-> **Arguments**:
->  * `queryResult`: `any`
->      > The raw database response for an `UPDATE` or `DELETE` statement.
->
-> **Return value**: `number`
->  > The number of rows that were affected by the operation.
+
+ **Arguments**:
+  * `queryResult`: `any`
+       The raw database response for an `UPDATE` or `DELETE` statement.
+
+ **Return value**: `number`
+
+   The number of rows that were affected by the operation.
 
 
 <br>
@@ -238,14 +247,15 @@ Prepare an array of values for use in an `IN` statement.
  Only `null`, `boolean`, `number`, `bigint`, and `string`
  values will remain in the resulting array. The array is
  also reduced to only unique values, with duplicates removed.
->
-> **Arguments**:
->  * `array`: `Array<any>`
->      > The array to flatten, filter, and remove duplicates from.
->
-> **Return value**: `Array<any>`
->  > Return a copy of the array provided, after being flattened, filtered,
->  > and duplicates removed.
+
+ **Arguments**:
+  * `array`: `Array<any>`
+       The array to flatten, filter, and remove duplicates from.
+
+ **Return value**: `Array<any>`
+
+   Return a copy of the array provided, after being flattened, filtered,
+   and duplicates removed.
 
 
 <br>
@@ -257,13 +267,14 @@ Convert the raw `{ rows: Array<any>; columns: Array<string>; }` results
  This method simply takes the rows and columns reported by the database
  for a `SELECT` operation, and maps them to objects, where each key is
  a column name, and each value is a column from one of the returned rows.
->
-> **Arguments**:
->  * `result`: `{ rows: Array<any>; columns: Array<string>; }`
->      > The raw results as returned by the database.
->
-> **Return value**: `Array<object>`
->  > The raw results from the database, with each row mapped to an object.
+
+ **Arguments**:
+  * `result`: `{ rows: Array<any>; columns: Array<string>; }`
+       The raw results as returned by the database.
+
+ **Return value**: `Array<object>`
+
+   The raw results from the database, with each row mapped to an object.
 
 
 <br>
@@ -277,18 +288,19 @@ Take the `{ rows: Array<any>; columns: Array<string>; }` result from
  with the database update/insert operation that just took place.
 
  This will also set all models provided to the call as "persisted".
->
-> **Arguments**:
->  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
->      > The model class of the array of `storedModels` that are being operated upon.
->  * `storedModels`: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)>
->      > The models that were just persisted.
->  * `results`: `{ rows: Array<any>; columns: Array<string>; }`
->      > The raw results from the database, used to update all persisted models.
->
-> **Return value**: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)>
->  > Return `storedModels`, with each model being updated with the returned results
->  > from the database, and each model marked as "persisted".
+
+ **Arguments**:
+  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+       The model class of the array of `storedModels` that are being operated upon.
+  * `storedModels`: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)>
+       The models that were just persisted.
+  * `results`: `{ rows: Array<any>; columns: Array<string>; }`
+       The raw results from the database, used to update all persisted models.
+
+ **Return value**: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)>
+
+   Return `storedModels`, with each model being updated with the returned results
+   from the database, and each model marked as "persisted".
 
 
 <br>
