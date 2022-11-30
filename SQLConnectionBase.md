@@ -67,13 +67,13 @@ Low-level database method for escaping an identifier.
 
 <br>
 
-#### **<a name="method-buildModelDataMapFromSelectResults"></a>method `SQLConnectionBase::buildModelDataMapFromSelectResults`(`queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine)``, `result`: `{ rows: Array<any>; columns: Array<string>; }`): `{ [key: string]: Array<object> }`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-connection-base.js#L189)
+#### **<a name="method-buildModelDataMapFromSelectResults"></a>method `SQLConnectionBase::buildModelDataMapFromSelectResults`(`queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine), `result`: `{ rows: Array<any>; columns: Array<string>; }`): `{ [key: string]: Array<object> }`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-connection-base.js#L189)
 This method will take a `{ rows: Array<any>; columns: Array<string>; }` result from
  a `SELECT` statement, and build a map of model data and sub-model data
  to be later turned into model instances by [SQLConnectionBase.buildModelsFromModelDataMap](./SQLConnectionBase#method-buildModelsFromModelDataMap).
 >
 > **Arguments**:
->  * `queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine)``
+>  * `queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine)
 >      > The query engine that was used to generate the `SELECT` statement that returned these results.
 >  * `result`: `{ rows: Array<any>; columns: Array<string>; }`
 >      > The results as returned by the database, used to build the data map to later construct model instances.
@@ -93,23 +93,23 @@ This method will take a `{ rows: Array<any>; columns: Array<string>; }` result f
 
 <br>
 
-#### **<a name="method-buildModelsFromModelDataMap"></a>method `SQLConnectionBase::buildModelsFromModelDataMap`(`queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine)``, `modelDataMap`: `{ [key: string]: Array<object> }`, `callback`?: ``(``R``o``o``t``M``o``d``e``l``:`` ``c``l``a``s``s`` [Model](https://github.com/th317erd/mythix-orm/wiki/Model)``,`` ``m``o``d``e``l``:`` [Model](https://github.com/th317erd/mythix-orm/wiki/Model)``)`` ``=``>`` [Model](https://github.com/th317erd/mythix-orm/wiki/Model)``): ``A``r``r``a``y``<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)``>``** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-connection-base.js#L394)
+#### **<a name="method-buildModelsFromModelDataMap"></a>method `SQLConnectionBase::buildModelsFromModelDataMap`(`queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine), `modelDataMap`: `{ [key: string]: Array<object> }`, `callback`?: (RootModel: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model), model: [Model](https://github.com/th317erd/mythix-orm/wiki/Model)) => [Model](https://github.com/th317erd/mythix-orm/wiki/Model)): Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)>** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-connection-base.js#L394)
 Take the result from a [SQLConnectionBase.buildModelDataMapFromSelectResults](./SQLConnectionBase#method-buildModelDataMapFromSelectResults) call
  and instantiate all models defined by the model attribute map.
 >
 > **Arguments**:
->  * `queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine)``
+>  * `queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine)
 >      > The query engine that was used to generate the `SELECT` statement that returned these results.
 >  * `modelDataMap`: `{ [key: string]: Array<object> }`
 >      > The result from a call to [SQLConnectionBase.buildModelDataMapFromSelectResults](./SQLConnectionBase#method-buildModelDataMapFromSelectResults).
->  * `callback`?: ``(``R``o``o``t``M``o``d``e``l``:`` ``c``l``a``s``s`` [Model](https://github.com/th317erd/mythix-orm/wiki/Model)``,`` ``m``o``d``e``l``:`` [Model](https://github.com/th317erd/mythix-orm/wiki/Model)``)`` ``=``>`` [Model](https://github.com/th317erd/mythix-orm/wiki/Model)``
+>  * `callback`?: (RootModel: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model), model: [Model](https://github.com/th317erd/mythix-orm/wiki/Model)) => [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
 >      > A callback that is called for each *root model* instance created from the provided `modelDataMap`.
 >      >      Sub-models, or other models projected for the operation will not be passed through this callback.
 >      >      Only instances of the "root model" (or "target model") of the query will be passed through this
 >      >      callback. This callback **must** return the original model instance provided to it, or an equivalent
 >      >      model instance (possibly the same instance modified by the callback).
 >
-> **Return value**: ``A``r``r``a``y``<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)``>``
+> **Return value**: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)>
 >  > An array of all fully-instantiated "root models" returned from the `SELECT` query, including
 >  > any "sub-models" that were loaded along-side them. All models will be marked "clean".
 >
@@ -119,7 +119,7 @@ Take the result from a [SQLConnectionBase.buildModelDataMapFromSelectResults](./
 
 <br>
 
-#### **<a name="method-createTable"></a>method `SQLConnectionBase::createTable`(`Model`: ``c``l``a``s``s`` [Model](https://github.com/th317erd/mythix-orm/wiki/Model)``, `options`?: `object`): `undefined`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-connection-base.js#L574)
+#### **<a name="method-createTable"></a>method `SQLConnectionBase::createTable`(`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model), `options`?: `object`): `undefined`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-connection-base.js#L574)
 Create the table/bucket defined by `Model`.
 >
 > **Notes**:
@@ -127,7 +127,7 @@ Create the table/bucket defined by `Model`.
    they might actually be "buckets" for example for no-SQL databases.
 >
 > **Arguments**:
->  * `Model`: ``c``l``a``s``s`` [Model](https://github.com/th317erd/mythix-orm/wiki/Model)``
+>  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
 >      > The model that defines the table to be created.
 >  * `options`?: `object`
 >      > Though these options can be database specific, they are commonly just
@@ -142,7 +142,7 @@ Create the table/bucket defined by `Model`.
 
 <br>
 
-#### **<a name="method-dropTable"></a>method `SQLConnectionBase::dropTable`(`Model`: ``c``l``a``s``s`` [Model](https://github.com/th317erd/mythix-orm/wiki/Model)``, `options`?: `object`): `undefined`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-connection-base.js#L548)
+#### **<a name="method-dropTable"></a>method `SQLConnectionBase::dropTable`(`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model), `options`?: `object`): `undefined`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-connection-base.js#L548)
 Drop the table/bucket defined by `Model`.
 >
 > **Notes**:
@@ -150,7 +150,7 @@ Drop the table/bucket defined by `Model`.
    they might actually be "buckets" for example for no-SQL databases.
 >
 > **Arguments**:
->  * `Model`: ``c``l``a``s``s`` [Model](https://github.com/th317erd/mythix-orm/wiki/Model)``
+>  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
 >      > The model that defines the table to be dropped.
 >  * `options`?: `object`
 >      > Though these options can be database specific, they are commonly just
@@ -177,7 +177,7 @@ For databases that support it, enable or disable foreign key constraints.
 
 <br>
 
-#### **<a name="method-findAllFieldsFromFieldProjectionMap"></a>method `SQLConnectionBase::findAllFieldsFromFieldProjectionMap`(`projectionFieldMap`: `Map<string, string>`): ``A``r``r``a``y``<[Field](https://github.com/th317erd/mythix-orm/wiki/Field)`` ``|`` ``s``t``r``i``n``g``>``** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-connection-base.js#L153)
+#### **<a name="method-findAllFieldsFromFieldProjectionMap"></a>method `SQLConnectionBase::findAllFieldsFromFieldProjectionMap`(`projectionFieldMap`: `Map<string, string>`): Array<[Field](https://github.com/th317erd/mythix-orm/wiki/Field) | string>** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-connection-base.js#L153)
 Given a `Map` from a projection field-set, find all matching
  projected fields through this connection, and return
  them as an array.
@@ -189,7 +189,7 @@ Given a `Map` from a projection field-set, find all matching
 >      >      to have fully qualified field names and expanded literal strings as keys, with
 >      >      the projected database field (or literal) in database format for values.
 >
-> **Return value**: ``A``r``r``a``y``<[Field](https://github.com/th317erd/mythix-orm/wiki/Field)`` ``|`` ``s``t``r``i``n``g``>``
+> **Return value**: Array<[Field](https://github.com/th317erd/mythix-orm/wiki/Field) | string>
 >  > All fields found from the projection `Map`. Any field that wasn't able to be
 >  > found on this `connection` will instead just be returned as its raw `string` form.
 >  > Any raw strings returned are likely literals, and so couldn't be matched to fields.
@@ -268,7 +268,7 @@ Convert the raw `{ rows: Array<any>; columns: Array<string>; }` results
 
 <br>
 
-#### **<a name="method-updateModelsFromResults"></a>method `SQLConnectionBase::updateModelsFromResults`(`Model`: ``c``l``a``s``s`` [Model](https://github.com/th317erd/mythix-orm/wiki/Model)``, `storedModels`: ``A``r``r``a``y``<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)``>``, `results`: `{ rows: Array<any>; columns: Array<string>; }`): ``A``r``r``a``y``<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)``>``** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-connection-base.js#L465)
+#### **<a name="method-updateModelsFromResults"></a>method `SQLConnectionBase::updateModelsFromResults`(`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model), `storedModels`: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)>, `results`: `{ rows: Array<any>; columns: Array<string>; }`): Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)>** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-connection-base.js#L465)
 Take the `{ rows: Array<any>; columns: Array<string>; }` result from
  the database for a `RETURNING` statement, and update the effected models
  with the results.
@@ -279,14 +279,14 @@ Take the `{ rows: Array<any>; columns: Array<string>; }` result from
  This will also set all models provided to the call as "persisted".
 >
 > **Arguments**:
->  * `Model`: ``c``l``a``s``s`` [Model](https://github.com/th317erd/mythix-orm/wiki/Model)``
+>  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
 >      > The model class of the array of `storedModels` that are being operated upon.
->  * `storedModels`: ``A``r``r``a``y``<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)``>``
+>  * `storedModels`: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)>
 >      > The models that were just persisted.
 >  * `results`: `{ rows: Array<any>; columns: Array<string>; }`
 >      > The raw results from the database, used to update all persisted models.
 >
-> **Return value**: ``A``r``r``a``y``<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)``>``
+> **Return value**: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)>
 >  > Return `storedModels`, with each model being updated with the returned results
 >  > from the database, and each model marked as "persisted".
 
