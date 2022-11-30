@@ -145,9 +145,9 @@ Create the table/bucket defined by `Model`.
 
        Though these options can be database specific, they are commonly just
             the following options.
-            | Option | Type | Default Value | Description |
-            | ------ | ---- | ------------- | ----------- |
-            | `ifNotExists` | `boolean` | `false` | Add an `IF NOT EXISTS` clause to the create table statement. |
+       | Option | Type | Default Value | Description |
+       | ------ | ---- | ------------- | ----------- |
+       | `ifNotExists` | `boolean` | `false` | Add an `IF NOT EXISTS` clause to the create table statement. |
 
  **Return value**: `undefined`
 
@@ -171,10 +171,10 @@ Drop the table/bucket defined by `Model`.
 
        Though these options can be database specific, they are commonly just
             the following options.
-            | Option | Type | Default Value | Description |
-            | ------ | ---- | ------------- | ----------- |
-            | `ifExists` | `boolean` | `false` | Add an `IF EXISTS` clause to the drop table statement. |
-            | `cascade` | `boolean` | `true` | Add a `CASCADE` clause to the drop table statement (destroying rows in other tables defined by foreign key constraints). |
+       | Option | Type | Default Value | Description |
+       | ------ | ---- | ------------- | ----------- |
+       | `ifExists` | `boolean` | `false` | Add an `IF EXISTS` clause to the drop table statement. |
+       | `cascade` | `boolean` | `true` | Add a `CASCADE` clause to the drop table statement (destroying rows in other tables defined by foreign key constraints). |
 
  **Return value**: `undefined`
 
