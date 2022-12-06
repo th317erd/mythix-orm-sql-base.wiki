@@ -27,7 +27,7 @@ The low-level DB interface for escaping a
  **Notes**:
    * This method escapes "values" that are given in
    the underlying query language of the database.
-   To escape identifiers, use the ConnectionBase._escapeID
+   To escape identifiers, use the [ConnectionBase._escapeID](https://github.com/th317erd/mythix-orm/wiki/ConnectionBase#method-_escapeID)
    instead.
 
  **Arguments**:

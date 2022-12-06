@@ -213,7 +213,7 @@ Convert an [SumLiteral](https://github.com/th317erd/mythix-orm/wiki/SumLiteral) 
 ### **<a name="method-formatLikeValue"></a>method `SQLQueryGeneratorBase::formatLikeValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `QueryConditionContext`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L859)
 Format a `LIKE` or `NOT LIKE` value.
 
- Mythix ORM requires that '%' and `_` characters be used for
+ Mythix ORM requires that `%` and `_` characters be used for
  wildcard characters in `LIKE` and `NOT_LIKE` operations. This is to
  create a unified standard for `LIKE` operations across databases.
  If the underlying database uses different wildcard characters for
@@ -241,6 +241,70 @@ Format a `LIKE` or `NOT LIKE` value.
    By default simply return `context.value`. Other database drivers may
    format `context.value` before returning it, in a format suitable for
    the underlying database.
+
+
+<br>
+
+### **<a name="method-generateColumnDeclarationStatement"></a>method `SQLQueryGeneratorBase::generateColumnDeclarationStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2308)
+Generate a column definition for use inside a `CREATE TABLE`
+ statement, or an `ALTER TABLE` statement. The generated
+ column definition will include any `DEFAULT` defined, as well
+ as any constraints that should be applied to the column, and
+ will define at least the column's name and type.
+
+ **Arguments**:
+  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       The model that defines the table the column definition is for.
+  * `field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field)
+
+       The field that defines the column whose definition is being generated.
+  * `options`?: `object`
+
+       Options for the operation. These are simply passed off to other generate
+            methods that are used internally, such as [SQLQueryGeneratorBase.getEscapedColumnName](./SQLQueryGeneratorBase#method-getEscapedColumnName),
+            and [Type.toConnectionType](https://github.com/th317erd/mythix-orm/wiki/Type#method-toConnectionType)
+            for stringifying the column's type. There may be connection-specific options that
+            can be supplied as well.
+
+ **Return value**: `string`
+
+   A fully formatted "column definition" statement, for use in
+   a `CREATE TABLE` or `ALTER TABLE` statement. i.e. `"id" BIGINT PRIMARY KEY AUTOINCREMENT`.
+
+
+<br>
+
+### **<a name="method-generateColumnIndexes"></a>method `SQLQueryGeneratorBase::generateColumnIndexes`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Array<string>`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2074)
+Generate zero or more `CREATE INDEX` statements,
+ using `field.index` to generate the statements.
+
+ A [Field](https://github.com/th317erd/mythix-orm/wiki/Field) in Mythix ORM
+ can have an `index` property (see [Field.index](https://github.com/th317erd/mythix-orm/wiki/Field#property-index))
+ that defines the indexes to be created for the field. A `true` value is short for
+ "index this field". Other field names in the `index` array mean
+ "index this field combined with the fields specified, creating a combined index".
+
+ This method will turn the `index` property on the provided `field` into one or more `CREATE INDEX`
+ statements. If the `index` property on the `field` is falsy, or empty, then an empty array
+ will be returned instead.
+
+ **Arguments**:
+  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       The model that owns the `field` provided.
+  * `field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field)
+
+       The field to generate indexes for, using the `index` property of this field.
+  * `options`?: `object`
+
+       Options for the operation. These options are passed off to [SQLQueryGeneratorBase.generateCreateIndexStatement](./SQLQueryGeneratorBase#method-generateCreateIndexStatement)
+            to generate each `CREATE INDEX` statement.
+
+ **Return value**: `Array<string>`
+
+   Return an array of `CREATE INDEX` statements. If the `index` property on the provided
+   `field` is falsy or empty, then an empty array will be returned instead.
 
 
 <br>
@@ -275,6 +339,263 @@ Generate an optional postfix for any given conditional operator.
    By default, simply return an empty string, meaning that there is no postfix
    for the condition being generated. Optionally, the database driver can return any postfix
    for the conditional operator being generated.
+
+
+<br>
+
+### **<a name="method-generateCreateIndexStatement"></a>method `SQLQueryGeneratorBase::generateCreateIndexStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`indexFieldNames`: `Array<string>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L1944)
+Generate a `CREATE INDEX` statement.
+
+ This will generate a `CREATE INDEX` statement, indexing
+ all fields (columns) provided. If a single field name is
+ provided, then a `CREATE INDEX` statement for a single column
+ will be generated. If more than one field name is provided, then
+ a `CREATE INDEX` statement for a combo-index (indexing across more
+ than one column at once) will be generated instead.
+
+ **Arguments**:
+  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       The model to use for the table to index on. This model should also be
+            the model that owns all fields to be indexed. It isn't possible to index
+            columns across different tables, so the fields provided must all be from
+            this same `Model`.
+  * `indexFieldNames`: `Array<string>`
+
+       The field names that will be used to create the single or combo index. A
+            single field name will generate a statement for a single column, whereas
+            more than one field name will generate a statement for a combo-index that
+            indexes all columns requested. These can be fully qualified field names, but
+            they don't have to be, since the owning `Model` is already known. If fully qualified
+            field names are used, then the model name for each field must match the `Model`
+            provided (making it pointless to use fully qualified field names).
+  * `options`?: `object`
+
+       Options for the operation.
+       | Option | Type | Default Value | Description |
+       | ------ | ---- | ------------- | ----------- |
+       | `concurrently` | `boolean` | `false` | If `true`, then add a `CONCURRENTLY` clause to the `CREATE INDEX` statement (if the database supports it). |
+       | `ifNotExists` | `boolean` | `false` | If `true`, then add an `IF NOT EXISTS` clause to the `CREATE INDEX` statement. |
+
+ **Return value**: `string`
+
+   Return a fully formatted `CREATE INDEX` statement for the fields (columns)
+   requested. An empty string will be returned if `indexFieldNames` is empty,
+   or contains no valid field names.
+
+
+<br>
+
+### **<a name="method-generateCreateTableStatement"></a>method `SQLQueryGeneratorBase::generateCreateTableStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2363)
+Generate a full `CREATE TABLE` statement using
+ the provided `Model` and its fields.
+
+ **Arguments**:
+  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       The model that defines the table being created.
+  * `options`?: `object`
+
+       Options for the operation. Though these might contain connection-specific
+            options, the following options are common across all connections:
+       | Option | Type | Default Value | Description |
+       | ------ | ---- | ------------- | ----------- |
+       | `ifNotExists` | `boolean` | `false` | If `true`, then add an `IF NOT EXISTS` clause to the `CREATE TABLE` statement. |
+
+ **Return value**: `string`
+
+   Return a fully formatted `CREATE TABLE` statement, to create
+   the table defined by the provided `Model`.
+
+ **See also**: [SQLQueryGeneratorBase.generateColumnDeclarationStatement](./SQLQueryGeneratorBase#method-generateColumnDeclarationStatement), [SQLQueryGeneratorBase.generateCreateTableStatementInnerTail](./SQLQueryGeneratorBase#method-generateCreateTableStatementInnerTail)
+
+
+
+<br>
+
+### **<a name="method-generateCreateTableStatementInnerTail"></a>method `SQLQueryGeneratorBase::generateCreateTableStatementInnerTail`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Array<string>`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2213)
+Generate an "inner tail" for a `CREATE TABLE`
+ statement.
+
+ An "inner tail" is the trailing part of the `CREATE TABLE`
+ statement that is still inside the parenthesis of the statement,
+ after any columns have been defined. For example:
+ ```sql
+ CREATE TABLE table_name (
+   column1 datatype(length) column_contraint,
+   column2 datatype(length) column_contraint,
+   ... // <---- this is the "inner tail"
+ );
+
+ ... // <---- this is the "outer tail"
+ ```
+
+ This is often database specific, and by default will be
+ used to generate any foreign key constraints used by columns
+ in the table.
+
+ **Arguments**:
+  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       The model that defines the table being created.
+  * `options`?: `object`
+
+       Any options for the `CREATE TABLE` operation being carried out.
+
+ **Return value**: `Array<string>`
+
+   Return an "inner tail" for the `CREATE TABLE` statement, or an empty
+   array if there should be no "inner tail". An array of SQL statements
+   is returned by this method, which will be added to the `CREATE TABLE`
+   statement (inside its parenthesis).
+
+ **See also**: [SQLQueryGeneratorBase.generateForeignKeyConstraint](./SQLQueryGeneratorBase#method-generateForeignKeyConstraint)
+
+
+
+<br>
+
+### **<a name="method-generateCreateTableStatementOuterTail"></a>method `SQLQueryGeneratorBase::generateCreateTableStatementOuterTail`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Array<string>`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2267)
+Generate an "outer tail" for a `CREATE TABLE`
+ statement.
+
+ An "outer tail" is the trailing part of the `CREATE TABLE`
+ statement that is outside the parenthesis of the statement,
+ after the column list. For example:
+ ```sql
+ CREATE TABLE table_name (
+   column1 datatype(length) column_contraint,
+   column2 datatype(length) column_contraint,
+   ... // <---- this is the "inner tail"
+ );
+
+ ... // <---- this is the "outer tail"
+ ```
+
+ This is often database specific, and by default will be
+ used to generate any `CREATE INDEX` statements for columns
+ that have indexes.
+
+ **Arguments**:
+  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       The model that defines the table being created.
+  * `options`?: `object`
+
+       Any options for the `CREATE TABLE` operation being carried out.
+
+ **Return value**: `Array<string>`
+
+   Return an "outer tail" for the `CREATE TABLE` statement, or an empty
+   array if there should be no "outer tail". An array of SQL statements
+   is returned by this method, which will either be added to the `CREATE TABLE`
+   statement, or executed separately after the `CREATE TABLE` statement is
+   executed--depending on the underlying database.
+
+ **See also**: [SQLQueryGeneratorBase.generateColumnIndexes](./SQLQueryGeneratorBase#method-generateColumnIndexes)
+
+
+
+<br>
+
+### **<a name="method-generateDropIndexStatement"></a>method `SQLQueryGeneratorBase::generateDropIndexStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`indexFieldNames`: `Array<string>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2016)
+Generate a `DROP INDEX` statement.
+
+ This will generate a `DROP INDEX` statement, using the provided
+ `indexFieldNames` to generate the name of the index to be dropped.
+ The provided `indexFieldNames` are passed off to [SQLQueryGeneratorBase.generateIndexName](./SQLQueryGeneratorBase#method-generateIndexName)
+ to get the name of the index to drop.
+
+ **Arguments**:
+  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       The model to use for the table to index on. This model should also be
+            the model that owns all fields to be indexed. It isn't possible to index
+            columns across different tables, so the fields provided must all be from
+            this same `Model`.
+  * `indexFieldNames`: `Array<string>`
+
+       The field names that will be used to create the single or combo index. A
+            single field name will generate a statement for a single column, whereas
+            more than one field name will generate a statement for a combo-index that
+            indexes all columns requested. These can be fully qualified field names, but
+            they don't have to be, since the owning `Model` is already known. If fully qualified
+            field names are used, then the model name for each field must match the `Model`
+            provided (making it pointless to use fully qualified field names).
+  * `options`?: `object`
+
+       Options for the operation.
+       | Option | Type | Default Value | Description |
+       | ------ | ---- | ------------- | ----------- |
+       | `concurrently` | `boolean` | `false` | If `true`, then add a `CONCURRENTLY` clause to the `DROP INDEX` statement (if the database supports it). |
+       | `ifExists` | `boolean` | `false` | If `true`, then add an `IF EXISTS` clause to the `DROP INDEX` statement. |
+       | `cascade` | `boolean` | `true` | If `true`, then add a `CASCADE` clause to the `DROP INDEX` statement (if the database supports it). |
+
+ **Return value**: `string`
+
+   Return a fully formatted `DROP INDEX` statement for the fields (columns)
+   requested. An empty string will be returned if `indexFieldNames` is empty,
+   or contains no valid field names. [SQLQueryGeneratorBase.generateIndexName](./SQLQueryGeneratorBase#method-generateIndexName) is called
+   with the provided `indexFieldNames` to generate the name of the index that should
+   be dropped.
+
+ **See also**: [SQLQueryGeneratorBase.generateIndexName](./SQLQueryGeneratorBase#method-generateIndexName)
+
+
+
+<br>
+
+### **<a name="method-generateDropTableStatement"></a>method `SQLQueryGeneratorBase::generateDropTableStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2109)
+Generate a `DROP TABLE` statement.
+
+ **Arguments**:
+  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       The model that defines the table to be dropped.
+  * `options`?: `object`
+
+       Options for the operation.
+       | Option | Type | Default Value | Description |
+       | ------ | ---- | ------------- | ----------- |
+       | `ifExists` | `boolean` | `false` | If `true`, then add an `IF EXISTS` clause to the `DROP TABLE` statement. |
+
+ **Return value**: `string`
+
+   Return a fully formatted `DROP TABLE` statement, using the `Model` provided
+   to define which table should be dropped.
+
+
+<br>
+
+### **<a name="method-generateForeignKeyConstraint"></a>method `SQLQueryGeneratorBase::generateForeignKeyConstraint`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [ForeignKeyType](https://github.com/th317erd/mythix-orm/wiki/ForeignKeyType),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2146)
+Generate foreign key constraints for a column
+ in a `CREATE TABLE` statement.
+
+ This method will generate database specific syntax
+ for foreign key constraints to apply to a column
+ in a `CREATE TABLE` statement.
+
+ **Arguments**:
+  * `field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field)
+
+       The field to generate foreign key constraints for. This field should
+            have a [ForeignKeyType](https://github.com/th317erd/mythix-orm/wiki/ForeignKeyType)
+            `type`.
+  * `type`: [ForeignKeyType](https://github.com/th317erd/mythix-orm/wiki/ForeignKeyType)
+
+       The `type` of the `field` provided, which should always be a [ForeignKeyType](https://github.com/th317erd/mythix-orm/wiki/ForeignKeyType).
+  * `options`?: `object`
+
+       Options for the operation. These options are simply passed through to any
+            [SQLQueryGeneratorBase.getEscapedColumnName](./SQLQueryGeneratorBase#method-getEscapedColumnName), or [SQLQueryGeneratorBase.getEscapedTableName](./SQLQueryGeneratorBase#method-getEscapedTableName)
+            calls that are made internally by this method.
+
+ **Return value**: `string`
+
+   A database specific string for defining foreign key constraints for a column.
+   Any `ON DELETE` or `ON UPDATE` clauses will be generated from the `onDelete`
+   and `onUpdate` properties set on the [ForeignKeyType](https://github.com/th317erd/mythix-orm/wiki/ForeignKeyType)
+   `type` for the field.
 
 
 <br>
@@ -391,6 +712,123 @@ Generate a `HAVING` clause to be used in combination with a
 
 <br>
 
+### **<a name="method-generateIndexName"></a>method `SQLQueryGeneratorBase::generateIndexName`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`indexFieldNames`: `Array<string>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L1890)
+Generate an index name for creating an index on
+ one or more columns.
+
+ This will take one or more field names from the `Model`
+ provided and generate an index name for creating an index
+ in the underlying database. This method can generate an index
+ name for indexing a single column (if a single field name is provided),
+ or it can generate an index name for indexing multiple columns
+ as a "combo index".
+
+ **Arguments**:
+  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       The model to use for the table to index on. This model should also be
+            the model that owns all fields to be indexed. It isn't possible to index
+            columns across different tables, so the fields provided must all be from
+            this same `Model`.
+  * `indexFieldNames`: `Array<string>`
+
+       The field names that will be used to create the single or combo index. A
+            single field name will generate an index name for a single column, whereas
+            more than one field name will generate an index name for a combo-index that
+            indexes all columns requested. These can be fully qualified field names, but
+            they don't have to be, since the owning `Model` is already known. If fully qualified
+            field names are used, then the model name for each field must match the `Model`
+            provided (making it pointless to use fully qualified field names).
+  * `options`?: `object`
+
+       Options for the operation. These are not used by this method, and instead are
+            just provided for the user--should they overload this method and need the options.
+
+ **Return value**: `string`
+
+   Return an index name, in the format `'idx_tableName_column1_column2_column3_...'`. If
+   the `indexFieldNames` provided is empty--or result in an empty set of field names after
+   filtering out invalid field names--then an empty string will be returned instead.
+
+
+<br>
+
+### **<a name="method-generateInsertFieldValuesFromModel"></a>method `SQLQueryGeneratorBase::generateInsertFieldValuesFromModel`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`model`: [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `undefined` | `{ modelChanges: object; rowValues: string; }`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2422)
+Generate a comma-separated list of values for
+ use in an `INSERT` statement.
+
+ Only "dirty" fields are inserted into the table, which might seem
+ odd at first. However, Mythix ORM model instances have all (or most) their
+ fields set to dirty when they are first instantiated, except fields
+ such as auto-incrementing ids. This makes sense, because we would want
+ to insert all columns for a given model instance, but not columns such
+ as an auto-incrementing "id" that we would want the database to provide
+ a value for. Any field on a model that should be inserted should already
+ be marked "dirty", and any field that isn't dirty should instead be provided
+ the "default value" that is already defined for the column.
+
+ The `dirtyFields` option that can be provided is to provide the fields that
+ are marked as dirty across **all** model instances being inserted (for bulk-inserts).
+ If provide, this option will override the "dirty" fields reported by each model
+ instance, since the values for insertion must be aligned across all rows.
+
+ **Arguments**:
+  * `model`: [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       The model instance to pull field values from. Only "dirty" values
+            will be pulled from the model and compiled into output.
+  * `options`?: `object`
+
+       Options for the operation. Though these might contain connection-specific
+            options, the following options are common across all connections:
+       | Option | Type | Default Value | Description |
+       | ------ | ---- | ------------- | ----------- |
+       | `dirtyFields` | `Array<Field>` | `undefined` | If more than one row is being inserted, then define all columns being inserted for the operation. |
+
+ **Return value**: `undefined` | `{ modelChanges: object; rowValues: string; }`
+
+   Return `undefined` if no model instance is provided, or if the model
+   instance is marked as "clean" (meaning no insert needs to happen).
+   Otherwise, return an object with the shape: `{ modelChanges: object; rowValues: string; }`,
+   where `modelChanges` is an object, where each key is a field name, and each value is the
+   value that will be inserted into the database. `rowValues` is a string, that is a
+   comma-separated list of all values to be inserted for this row.
+
+
+<br>
+
+### **<a name="method-generateInsertValuesFromModels"></a>method `SQLQueryGeneratorBase::generateInsertValuesFromModels`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)> | [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>): `undefined` | `{ modelChanges: Array<object>; values: string; }`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2489)
+Generate multiple rows of comma-separated values for
+ a bulk `INSERT` operation.
+
+ **Arguments**:
+  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       The model class of all `models` being inserted.
+  * `models`: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)> | [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       An array of model instances, or a single model instance to generate insertion
+            values for. Each model (if dirty) will have a single row created for it in the
+            underlying database table defined by the provided `Model`.
+         options?: object
+            Options for the operation. The only option that is really useful here is the
+            `newlines` option. If `false`, then newlines won't be used to separate the rows
+            of values. By default, newlines will be used to separate each row of values.
+
+ **Return value**: `undefined` | `{ modelChanges: Array<object>; values: string; }`
+
+   Return `undefined` if the provided `models` is empty. Otherwise,
+   return an object with the shape `{ modelChanges: Array<object>; values: string; }`,
+   where `modelChanges` are the fields being inserted for each model (key = field name, value = field value),
+   and where `values` is the list of row-values to insert into the table, i.e.
+   `(value1,value2,value3),(value1,value2,value3),...`.
+
+ **See also**: [SQLQueryGeneratorBase.generateInsertFieldValuesFromModel](./SQLQueryGeneratorBase#method-generateInsertFieldValuesFromModel)
+
+
+
+<br>
+
 ### **<a name="method-generateJoinOnTableQueryConditions"></a>method `SQLQueryGeneratorBase::generateJoinOnTableQueryConditions`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`joinInfos`: `Array<TableJoinInformation>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L1081)
 Take the join table information from a call to
  [SQLQueryGeneratorBase.getJoinTableInfoFromQueryContexts](./SQLQueryGeneratorBase#method-getJoinTableInfoFromQueryContexts)
@@ -475,9 +913,9 @@ Generate an `ORDER BY` clause, listing all columns
             common options that can be supplied to this method:
        | Option | Type | Default Value | Description |
        | ------ | ---- | ------------- | ----------- |
-       | `rawOrder` | `boolean` | `false` | If `true`, then return the order fields (and literals) as a raw Array instead of a comma-separated list of fields. |
        | `onlyProjectedFields` | `boolean` | `true` | If `true`, then only list fields that are also in the projection. |
        | `projectionFields` | `Map<string, object>` | Result of `getProjectedFields` | The fields that have been projected, to be used in combination with the `onlyProjectedFields` option. |
+       | `rawOrder` | `boolean` | `false` | If `true`, then return the order fields (and literals) as a raw Array instead of a comma-separated list of fields. |
        | `reverseOrder` | `boolean` | `false` | If `true`, then reverse the sort order of all fields. |
 
  **Return value**: `string` | `Array<string>`
@@ -714,8 +1152,8 @@ Generate a full `SELECT` statement using the provided
        | Option | Type | Default Value | Description |
        | ------ | ---- | ------------- | ----------- |
        | `includeRelations` | `boolean` | `false` | If `true`, then a `.PROJECT('*')` will be applied for you, including all tables used in the operation in the output. |
-       | `returnFieldProjection` | `boolean` | `false` | If `true`, then return an object with the shape `{ sql, projectionFields }`, where `sql` is the `SELECT` statement, and `projectionFields` are the fields that were projected. |
        | `isSubQuery` | `boolean` | `false` | Though often not used directly by the user, if this option is `true`, then it will alter how the `SELECT` statement is generated... for example, the `ORDER BY` clause might be skipped entirely, or the field projection might be altered. |
+       | `returnFieldProjection` | `boolean` | `false` | If `true`, then return an object with the shape `{ sql, projectionFields }`, where `sql` is the `SELECT` statement, and `projectionFields` are the fields that were projected. |
 
  **Return value**: `string`
 
@@ -989,6 +1427,60 @@ Get the escaped table name for the model or field provided.
 
 <br>
 
+### **<a name="method-getFieldDefaultValue"></a>method `SQLQueryGeneratorBase::getFieldDefaultValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `undefined` | `string` | `Literal`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L1807)
+Get the default value for a field.
+
+ This method is used for `CREATE TABLE`, `ALTER TABLE`, `UPDATE`, and `INSERT`
+ statements. It uses the `defaultValue` of the `field` provided
+ to fetch any `DEFAULT` that might be applicable to the field
+ at the database level for a `CREATE TABLE` or `ALTER TABLE` statement. It might
+ also be used for things like `created_at` and `updated_at` fields during `UPDATE`
+ or `INSERT` statements.
+
+ Most default values for fields are applied client-side by Mythix ORM
+ immediately before an `INSERT` or `UPDATE` statement is executed.
+ However, some of them are set directly at the database level for field
+ defaults, such as `AUTOINCREMENT`, and some date and times types (i.e. `NOW`).
+ This method will return a string representing the default value that
+ should be applied to a column (i.e. `DEFAULT NOW()`), or it will return
+ a literal defining the default value that might change the entire statement.
+ For example, `AUTOINCREMENT` in PostgreSQL is actually handled by converting
+ the data type of the field to a `SERIAL` type.
+
+ This method is also used to fetch the default value for columns during an
+ `UPDATE` or `INSERT` statement. For example, for `created_at` and `updated_at`
+ fields, the default might be set during `INSERT` or always set on `UPDATE` operations.
+
+ **Arguments**:
+  * `field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field)
+
+       The field to fetch the `defaultValue` from, if any.
+  * `fieldName`: `string`
+
+       The name of the field the default value is being fetched for. This should always be
+            the same as `field.fieldName`.
+  * `options`?: `object`
+
+       Options for the operation.
+       | Option | Type | Default Value | Description |
+       | ------ | ---- | ------------- | ----------- |
+       | `escape` | `boolean` | `true` | If `true`, then Mythix ORM will escape the default value found (i.e. with single quotes) so it is treated as a "value" in the underlying database. |
+       | `isInsertOperation` | `boolean` | `false` | If `true`, then Mythix ORM is reporting that this is for an `INSERT` operation. |
+       | `isUpdateOperation` | `boolean` | `false` | If `true`, then Mythix ORM is reporting that this is for an `UPDATE` operation. |
+       | `rawLiterals` | `boolean` | `false` | If `true`, then Mythix ORM will return the literal raw without stringifying it--if the default value is a literal. |
+       | `remoteOnly` | `boolean` | `false` | If `true`, then Mythix ORM will only return a default for the field if it is flagged as a "remote" or "literal" default value (i.e. an `AUTOINCREMENT` default would be flagged "remote"). |
+       | `useDefaultKeyword` | `boolean` | `true` | If `true`, then Mythix ORM will prefix any default value found with a `DEFAULT` statement (for use in `CREATE TABLE` statements). |
+
+ **Return value**: `undefined` | `string` | `Literal`
+
+   Return a string representing the escaped default value, a Literal if the `rawLiterals` option is `true`,
+   or `undefined` if the field has no default value. A default value will not always be returned from this
+   method simply because the provided `field` has a `defaultValue` property. Only default values applicable
+   at the database level, or applicable to the operation being carried out will be returned.
+
+
+<br>
+
 ### **<a name="method-getJoinTableInfoFromQueryContexts"></a>method `SQLQueryGeneratorBase::getJoinTableInfoFromQueryContexts`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`leftQueryContext`: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`rightQueryContext`: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`joinType`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `TableJoinInformation`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L366)
 Given two "operation contexts" from a [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine)
  instance, collection the information required to join two tables.
@@ -1101,7 +1593,7 @@ Get the `ORDER` clause from the provided [QueryEngine](https://github.com/th317e
  **Return value**: `Map<string, { value: Field | Literal | string; direction?: '+' | '-'; ... }>`
 
    Return the field-set for the default ordering to apply to the operation taking place.
-   This `Map` should have the same format as is returned by ModelScope.margeFields.
+   This `Map` should have the same format as is returned by [ModelScope.mergeFields](https://github.com/th317erd/mythix-orm/wiki/ModelScope#method-mergeFields).
 
 
 <br>
