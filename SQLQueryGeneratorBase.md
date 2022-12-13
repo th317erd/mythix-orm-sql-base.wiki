@@ -28,6 +28,40 @@ Convert an [AverageLiteral](https://github.com/th317erd/mythix-orm/wiki/AverageL
 
 <br>
 
+### **<a name="method-_collectRemoteReturningFields"></a>method `SQLQueryGeneratorBase::_collectRemoteReturningFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Array<string>`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2931)
+Iterate all fields of the provided `Model`, and
+ collect and return all fields that have a `defaultValue`
+ with the `remote` flag set. The `remote` flag on
+ the `defaultValue` of a field tells Mythix ORM that the
+ default value is provided by the database itself. This
+ would be the case for example for `AUTOINCREMENT` ids,
+ and for `NOW()` date columns--among others.
+
+ Any field that is marked with a `remote` default (a value
+ provided by the database itself) should always be part of any
+ `RETURNING` clause in-play, so this method is used to ensure
+ all `remote` fields are part of the `RETURNING` clause.
+ See [Helpers](https://github.com/th317erd/mythix-orm/wiki/Helpers) in
+ the Mythix ORM documentation for a better explanation of "remote" fields
+ and flags.
+
+ **Arguments**:
+  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       The model whose "remote" fields should be collected.
+  * `options`?: `object`
+
+       Options for the operation.
+
+ **Return value**: `Array<string>`
+
+   Return an array of escaped column names for direct use on
+   a `RETURNING` clause. If the provided `Model` has no "remote"
+   fields, then an empty array will be returned.
+
+
+<br>
+
 ### **<a name="method-_countLiteralToString"></a>method `SQLQueryGeneratorBase::_countLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [CountLiteral](https://github.com/th317erd/mythix-orm/wiki/CountLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L500)
 Convert an [CountLiteral](https://github.com/th317erd/mythix-orm/wiki/CountLiteral) to
  a string for use in the underlying database.
@@ -241,6 +275,242 @@ Format a `LIKE` or `NOT LIKE` value.
    By default simply return `context.value`. Other database drivers may
    format `context.value` before returning it, in a format suitable for
    the underlying database.
+
+
+<br>
+
+### **<a name="method-generateAddColumnStatement"></a>method `SQLQueryGeneratorBase::generateAddColumnStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3399)
+Generate an `ALTER TABLE ... ADD COLUMN` statement.
+
+ **Arguments**:
+  * `field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field)
+
+       The field to add to the database.
+  * `options`?
+
+       Options for the operation. Though these might contain
+            database specific options, generic options that should
+            work for most databases are:
+       | Option | Type | Default Value | Description |
+       | ------ | ---- | ------------- | ----------- |
+       | `ifNotExists` | `boolean` | `false` | If `true`, then add an `IF NOT EXISTS` clause to the `ALTER TABLE` statement. |
+
+ **Return value**: `string`
+
+   An `ALTER TABLE ... ADD COLUMN` statement to add the column specified
+   by the provided `field`.
+
+
+<br>
+
+### **<a name="method-generateAlterColumnChangePrimaryKeyConstraintStatement"></a>method `SQLQueryGeneratorBase::generateAlterColumnChangePrimaryKeyConstraintStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3226)
+Generate an `ALTER TABLE` statement to add or remove
+ a `PRIMARY KEY` constraint on the specified `field`.
+
+ **Arguments**:
+  * `field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field)
+
+       The field to add or remove the constraint from in the database.
+  * `newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field)
+
+       A raw object containing an `primaryKey` property, or a `Field` instance
+            containing a `primaryKey` property. If `true`, then a `PRIMARY KEY` constraint
+            will be added. If `false`, then any `PRIMARY KEY` constraint will be dropped.
+  * `options`?
+
+       Options for the operation.
+
+ **Return value**: `string`
+
+   An `ALTER TABLE` statement to add or remove the `PRIMARY KEY` constraint
+   of the specified `field`.
+
+
+<br>
+
+### **<a name="method-generateAlterColumnChangeTypeStatement"></a>method `SQLQueryGeneratorBase::generateAlterColumnChangeTypeStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newFieldType`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3201)
+Generate an `ALTER TABLE` statement to change the
+ type of the `field` specified.
+
+ **Arguments**:
+  * `field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field)
+
+       The field to change the type on in the database.
+  * `newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field)
+
+       A raw object or a `Field` instance defining how the field is being altered.
+            This argument is not used by this method, but is passed through when calling
+            other alter table generators.
+  * `newFieldType`: `string`
+
+       The new type to change the field/column to. This must be a raw type that
+            the underlying database supports, in database format.
+  * `options`?
+
+       Options for the operation.
+
+ **Return value**: `string`
+
+   An `ALTER TABLE ... ALTER COLUMN ... SET DATA TYPE` statement to alter
+   the column's data type.
+
+
+<br>
+
+### **<a name="method-generateAlterColumnChangeUniqueConstraintStatement"></a>method `SQLQueryGeneratorBase::generateAlterColumnChangeUniqueConstraintStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3254)
+Generate an `ALTER TABLE` statement to add or remove
+ a `UNIQUE` constraint on the specified `field`.
+
+ **Arguments**:
+  * `field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field)
+
+       The field to add or remove the constraint from in the database.
+  * `newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field)
+
+       A raw object containing an `unique` property, or a `Field` instance
+            containing a `unique` property. If `true`, then a `UNIQUE` constraint
+            will be added. If `false`, then any `UNIQUE` constraint will be dropped.
+  * `options`?
+
+       Options for the operation.
+
+ **Return value**: `string`
+
+   An `ALTER TABLE` statement to add or remove a `UNIQUE` constraint
+   of the specified `field`.
+
+
+<br>
+
+### **<a name="method-generateAlterColumnRenameStatement"></a>method `SQLQueryGeneratorBase::generateAlterColumnRenameStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3116)
+Generate an `ALTER TABLE ... RENAME COLUMN` statement.
+
+ **Arguments**:
+  * `field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field)
+
+       The field to rename in the database.
+  * `newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field)
+
+       A raw object containing a `columnName` or `fieldName` properties, or a `Field` instance
+            containing a `columnName` or `fieldName`. This will be used as the new name
+            of the column.
+  * `options`?
+
+       Options for the operation.
+
+ **Return value**: `string`
+
+   An `ALTER TABLE` statement to rename the column specified
+   by the provided `field`.
+
+
+<br>
+
+### **<a name="method-generateAlterColumnSetDefaultStatement"></a>method `SQLQueryGeneratorBase::generateAlterColumnSetDefaultStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newDefaultValue`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3170)
+Generate an `ALTER TABLE` statement to add or remove
+ a `DEFAULT` value for the specified `field`.
+
+ **Arguments**:
+  * `field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field)
+
+       The field to add or remove the `DEFAULT` value from in the database.
+  * `newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field)
+
+       A raw object or a `Field` instance defining how the field is being altered.
+            This argument is not used by this method, but is passed through when calling
+            other alter table generators.
+  * `newDefaultValue`: `any`
+
+       The new `DEFAULT` value to apply to the column. If this argument is `undefined`,
+            then any `DEFAULT` value applied to the column will be dropped. This value must
+            already be escaped and ready for the underlying database to consume.
+  * `options`?
+
+       Options for the operation.
+
+ **Return value**: `string`
+
+   An `ALTER TABLE ... ALTER COLUMN ... DROP | SET DEFAULT` statement to add or set
+   a `DEFAULT` value for this column.
+
+
+<br>
+
+### **<a name="method-generateAlterColumnSetOrDropNullConstraintStatement"></a>method `SQLQueryGeneratorBase::generateAlterColumnSetOrDropNullConstraintStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3141)
+Generate an `ALTER TABLE` statement to add or remove
+ a `NOT NULL` constraint on the specified `field`.
+
+ **Arguments**:
+  * `field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field)
+
+       The field to add or remove the constraint from in the database.
+  * `newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field)
+
+       A raw object containing an `allowNull` property, or a `Field` instance
+            containing a `allowNull` property. If `true`, then a `NOT NULL` constraint
+            will be added. If `false`, then any `NOT NULL` constraint will be dropped.
+  * `options`?
+
+       Options for the operation.
+
+ **Return value**: `string`
+
+   An `ALTER TABLE` statement to add or remove the `NOT NULL` constraint
+   of the specified `field`.
+
+
+<br>
+
+### **<a name="method-generateAlterColumnStatements"></a>method `SQLQueryGeneratorBase::generateAlterColumnStatements`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newFieldAttributes`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `Array<string>`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3288)
+Generate multiple `ALTER TABLE` statements to change the
+ `field` provided to match the `newFieldAttributes` provided.
+
+ **Arguments**:
+  * `field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field)
+
+       The field to alter in the database.
+  * `newFieldAttributes`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field)
+
+       A raw object containing field properties, or a `Field` instance. Any differing
+            properties between these two "fields" will generate an `ALTER TABLE` statement
+            for that difference. For example, if the `columnName` between both "fields" is
+            different, then an `ALTER TABLE` statement will be generated to change the column's
+            name. Properties that are checked for differences are: `primaryKey`, `unique`, `index`,
+            `columnName` & `fieldName`, `allowNull`, `type`, and `defaultValue`. If any of these
+            differ between the two provided "fields", then an `ALTER TABLE` statement will be generated
+            to update the column to match the new properties of `newFieldAttributes`.
+  * `options`?
+
+       Options for the operation.
+
+ **Return value**: `Array<string>`
+
+   Multiple `ALTER TABLE` statements to alter the specified `field`
+   to match the new properties defined by `newFieldAttributes`. If
+   no changes are detected, then an empty array will be returned instead.
+
+
+<br>
+
+### **<a name="method-generateAlterTableStatement"></a>method `SQLQueryGeneratorBase::generateAlterTableStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newModelAttributes`: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Array<string>`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3062)
+Generate an `ALTER TABLE` statement
+ to rename the table.
+
+ **Arguments**:
+  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       The model that defines the table being altered.
+  * `newModelAttributes`: `object`
+
+       An object that contains a `tableName` key for the new table name.
+  * `options`?: `object`
+
+       Options for the operation.
+
+ **Return value**: `Array<string>`
+
+   An array of `ALTER TABLE` statements to change the table's name. For
+   most databases this will probably only be a single statement.
 
 
 <br>
@@ -494,6 +764,109 @@ Generate an "outer tail" for a `CREATE TABLE`
 
  **See also**: [SQLQueryGeneratorBase.generateColumnIndexes](./SQLQueryGeneratorBase#method-generateColumnIndexes)
 
+
+
+<br>
+
+### **<a name="method-generateDeleteStatement"></a>method `SQLQueryGeneratorBase::generateDeleteStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`modelsOrQueryEngine`?: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)> | [Model](https://github.com/th317erd/mythix-orm/wiki/Model) | [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2841)
+Generate a `DELETE` statement to delete rows from
+ the table defined by `Model`, either by using a
+ query provided by the user, or by generating a query
+ based on the provided model instances. If no query
+ or model instances are provided, then generate a
+ `DELETE` statement that will delete every row from
+ the table, truncating the table.
+
+ **Arguments**:
+  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       The model class defining the table that is being deleted from.
+  * `modelsOrQueryEngine`?: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)> | [Model](https://github.com/th317erd/mythix-orm/wiki/Model) | [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine)
+
+       Model instance(s) to delete, or a query engine specifying which rows to delete.
+            If model instances are provided, then their primary key field will be used to
+            create a [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine)
+            used to delete those specific primary keys from the database. If the `Model` provided
+            has no primary key field, then an exception will be thrown, as deleting model instances
+            this way requires the model have a primary key field. If your model has no primary key
+            field, then it is required that the user generate their own query to select which rows
+            to delete from the underlying table. Instead of provided model instances, the user
+            can provide a raw [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine) instance
+            that will be used to select which rows to delete instead. If neither is provided, then
+            the entire table will be truncated.
+  * `options`?: `object`
+
+       Options for the operation. These are simply passed through to any sub-calls
+            this method makes internally.
+
+ **Return value**: `string`
+
+   Return a fully formatted `DELETE` statement to delete rows from the
+   table defined by the provided `Model`. If no model instances or [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine)
+   are provided, then a simple `DELETE FROM "table_name";` statement will be
+   generated, truncating the entire table. If model instances or a [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine)
+   are provided, then a `DELETE` statement in the form of
+   `DELETE FROM "table_name" WHERE EXISTS(SELECT ...)` will be returned,
+   selecting which rows to delete with the provided query.
+
+
+<br>
+
+### **<a name="method-generateDeleteStatementReturningClause"></a>method `SQLQueryGeneratorBase::generateDeleteStatementReturningClause`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`pkField`: `undefined` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`escapedColumnName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2799)
+Generate a `RETURNING` clause for a `DELETE` statement.
+
+ **Arguments**:
+  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       The model class defining the table that is being deleted from.
+  * `queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine)
+
+       The query engine being used to specify which rows to delete.
+  * `pkField`: `undefined` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field)
+
+       The primary key field of the provided `Model`, if it has one. If the model has
+            no primary key field, then this will be `undefined`.
+  * `escapedColumnName`: `string`
+
+       The full column name (usually including the table name) of the column to use for the `RETURNING`
+            clause. If the provided `Model` has a primary key field, then this should be that column name
+            (though the name might be an alias of that column name, depending on how the `DELETE` statement
+            is generated). If the provided `Model` has no primary key field, then this will be `*`.
+            This column name might differ from the field's column name, because the `DELETE` statement
+            might be constructed such that an alias name is needed for the column name.
+  * `options`?: `object`
+
+       Options for the operation.
+
+ **Return value**: `string`
+
+   Return a `RETURNING` clause to apply to the end of a `DELETE` statement. If
+   `escapedColumnName` is empty, then an empty string will be returned.
+
+
+<br>
+
+### **<a name="method-generateDropColumnStatement"></a>method `SQLQueryGeneratorBase::generateDropColumnStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3094)
+Generate an `ALTER TABLE ... DROP COLUMN` statement.
+
+ **Arguments**:
+  * `field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field)
+
+       The field to drop from the database.
+  * `options`?
+
+       Options for the operation. Though these might contain
+            database specific options, generic options that should
+            work for most databases are:
+       | Option | Type | Default Value | Description |
+       | ------ | ---- | ------------- | ----------- |
+       | `ifExists` | `boolean` | `false` | If `true`, then add an `IF EXISTS` clause to the `ALTER TABLE` statement. |
+       | `cascade` | `boolean` | `true` | If `true`, then add a `CASCADE` clause to the `ALTER TABLE` statement. |
+
+ **Return value**: `string`
+
+   An `ALTER TABLE` statement to drop the column specified
+   by the provided `field`.
 
 
 <br>
@@ -797,7 +1170,71 @@ Generate a comma-separated list of values for
 
 <br>
 
-### **<a name="method-generateInsertValuesFromModels"></a>method `SQLQueryGeneratorBase::generateInsertValuesFromModels`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)> | [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>): `undefined` | `{ modelChanges: Array<object>; values: string; }`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2489)
+### **<a name="method-generateInsertStatement"></a>method `SQLQueryGeneratorBase::generateInsertStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)> | [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2567)
+Generate an `INSERT` statement, for inserting
+ one or more model instances into the database.
+
+ **Notes**:
+   * "clean" models will be skipped, and won't result
+   in any output.
+
+ **Arguments**:
+  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       The model class of all `models` being inserted.
+  * `models`: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)> | [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       An array of model instances, or a single model instance. These are the models
+            that are being inserted into the database.
+  * `options`: `object`
+
+       Options for the operation.
+
+ **Return value**: `string`
+
+   If all models are clean, or no model instances are provided,
+   then an empty string will be returned. Otherwise, a fully
+   formatted `INSERT` statement will be returned.
+
+
+<br>
+
+### **<a name="method-generateInsertStatementTail"></a>method `SQLQueryGeneratorBase::generateInsertStatementTail`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)> | [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2544)
+Generate a "tail" for an `INSERT` statement.
+
+ This method is provided to allow the connection
+ itself for any given database to "tack on extra" to
+ an `INSERT` statement. This is commonly used by databases
+ to add on a `RETURNING` clause to the `INSERT` statement.
+ However, its primary purpose is just to allow the engine
+ (or the user via overloading) to add on any "extra" to
+ an `INSERT` statement.
+
+ **Arguments**:
+  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       The model class of all `models` being inserted.
+  * `models`: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)> | [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       An array of model instances, or a single model instance. These are the models
+            that are being inserted into the database.
+  * `options`: `object`
+
+       Options for the operation.
+  * `context`: `object`
+
+       Useful information about the insert operation taking place. This is an
+            object with the shape: `{ escapedTableName: string; modelChanges: Array<object>; dirtyFields: Array<Field>; }`.
+
+ **Return value**: `string`
+
+   Any "extra" SQL to add onto the end of the `INSERT` statement.
+   Most connection drivers will usually use this for a `RETURNING` clause.
+
+
+<br>
+
+### **<a name="method-generateInsertValuesFromModels"></a>method `SQLQueryGeneratorBase::generateInsertValuesFromModels`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)> | [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `undefined` | `{ modelChanges: Array<object>; values: string; }`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2489)
 Generate multiple rows of comma-separated values for
  a bulk `INSERT` operation.
 
@@ -810,8 +1247,9 @@ Generate multiple rows of comma-separated values for
        An array of model instances, or a single model instance to generate insertion
             values for. Each model (if dirty) will have a single row created for it in the
             underlying database table defined by the provided `Model`.
-         options?: object
-            Options for the operation. The only option that is really useful here is the
+  * `options`?: `object`
+
+       Options for the operation. The only option that is really useful here is the
             `newlines` option. If `false`, then newlines won't be used to separate the rows
             of values. By default, newlines will be used to separate each row of values.
 
@@ -924,6 +1362,46 @@ Generate an `ORDER BY` clause, listing all columns
    listing all the fields and their sort order. If no order has been specified by the query engine
    (or the connection), then return an empty string instead. If the `rawOrder` `options` is `true`,
    then return an array of the ordered fields instead.
+
+
+<br>
+
+### **<a name="method-generateReturningClause"></a>method `SQLQueryGeneratorBase::generateReturningClause`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)> | [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2983)
+Generate a `RETURNING` clause for `UPDATE`
+ and `INSERT` statements.
+
+ This will generate a `RETURNING` clause that
+ will always includes all "remote" fields for the `Model`
+ provided, will always include the primary key of the
+ model (if the model has one), and will include all
+ fields marked as "dirty" across all models being inserted
+ or updated.
+
+ **Arguments**:
+  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       The model that defines the table for the insert or update operation.
+  * `models`: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)> | [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       An array of model instances, or a single model instance. These are the models
+            that are being inserted or updated.
+  * `options`: `object`
+
+       Options for the operation.
+  * `context`: `object`
+
+       The same `context` that is provided to [SQLQueryGeneratorBase.generateInsertStatementTail](./SQLQueryGeneratorBase#method-generateInsertStatementTail) or
+            [SQLQueryGeneratorBase.generateUpdateStatementTail](./SQLQueryGeneratorBase#method-generateUpdateStatementTail), depending on if this is an
+            insert or update operation.
+
+ **Return value**: `string`
+
+   Return a `RETURNING` clause to apply to the end of an `UPDATE`
+   or `INSERT` statement. If no fields are found for this clause,
+   then an empty string will be returned.
+
+ **See also**: [SQLQueryGeneratorBase.generateInsertStatementTail](./SQLQueryGeneratorBase#method-generateInsertStatementTail), [SQLQueryGeneratorBase.generateUpdateStatementTail](./SQLQueryGeneratorBase#method-generateUpdateStatementTail), [SQLQueryGeneratorBase._collectRemoteReturningFields](./SQLQueryGeneratorBase#method-_collectRemoteReturningFields)
+
 
 
 <br>
@@ -1218,6 +1696,113 @@ Take a join type from a [QueryEngine](https://github.com/th317erd/mythix-orm/wik
  **Return value**: `string`
 
    The SQL join type, used to join tables. i.e. `LEFT JOIN`.
+
+
+<br>
+
+### **<a name="method-generateTruncateTableStatement"></a>method `SQLQueryGeneratorBase::generateTruncateTableStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3043)
+Generate a `TRUNCATE TABLE` statement.
+
+ **Arguments**:
+  * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       The model that defines the table being truncated.
+  * `options`?: `object`
+
+       Options for the operation.
+
+ **Return value**: `string`
+
+   Return a fully formatted `TRUNCATE TABLE` statement.
+
+
+<br>
+
+### **<a name="method-generateUpdateStatement"></a>method `SQLQueryGeneratorBase::generateUpdateStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`model`: `object` | [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`queryEngine`: `null` | [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2691)
+Generate an `UPDATE` statement.
+
+ Update statements in Mythix ORM generally take one of
+ two forms: 1) Update a single model instance, or 2) Update
+ one or more columns across multiple rows at once.
+
+ When updating a single model instance, the provided `model`
+ argument should the model instance to update, and is expected
+ to have dirty fields. If on the other hand the `queryEngine`
+ argument is provided, and is a [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine) instance,
+ then the provided `model` argument should be a raw object
+ of attributes (field names) to update across all matching rows.
+
+ **Arguments**:
+  * `model`: `object` | [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       The model instance being updated. Bulk-updates aren't really supported
+            well by any SQL database, so Mythix ORM takes the long route and
+            updates model instances one-by-one. If `queryEngine` is a [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine) instance,
+            then this should be a raw object listing the attributes (field names and values)
+            that should be applied across all matching rows.
+  * `queryEngine`: `null` | [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine)
+
+       The query engine used for the update statement--if any. Updates have
+            two primary paths: 1) update a single model instance, or 2) update across
+            multiple rows at once. For the latter, a query engine will be used to
+            select which rows to update. In this case, the `queryEngine` argument
+            here will be a [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine) instance.
+            In the case that we are updating a single model instance, then this
+            `queryEngine` will be `null`.
+  * `options`: `object`
+
+       Options for the operation.
+
+ **Return value**: `string`
+
+   Return a fully formatted `UPDATE` statement, either for
+   updating a single model instance, or for updating multiple
+   rows at once using the provided attributes.
+
+
+<br>
+
+### **<a name="method-generateUpdateStatementTail"></a>method `SQLQueryGeneratorBase::generateUpdateStatementTail`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`model`: `object` | [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`queryEngine`: `QueryEngine` | `null;`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`escapedTableName`: `string;`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`modelChanges`: `Array<object>;`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`dirtyFields`: `Array<Field>;`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`where`: `string` | `null;`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2651)
+Generate a "tail" for an `UPDATE` statement.
+
+ This method is provided to allow the connection
+ itself for any given database to "tack on extra" to
+ an `UPDATE` statement. This is commonly used by databases
+ to add on a `RETURNING` clause to the `UPDATE` statement.
+ However, its primary purpose is just to allow the engine
+ (or the user via overloading) to add on any "extra" to
+ an `UPDATE` statement.
+
+ **Arguments**:
+  * `model`: `object` | [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
+
+       The model instance being updated. Bulk-updates aren't really supported
+            well by any SQL database, so Mythix ORM takes the long route and
+            updates model instances one-by-one. If `queryEngine` is a [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine) instance,
+            then this should be a raw object listing the attributes (field names and values)
+            that should be applied across all matching rows.
+  * `queryEngine`: `QueryEngine` | `null;`
+  * `options`: `object`
+
+       Options for the operation.
+  * `context`: `object`
+
+       Useful information about the update operation taking place. This is an
+            object with the shape:
+            ```javascript
+            {
+  * `escapedTableName`: `string;`
+  * `modelChanges`: `Array<object>;`
+  * `dirtyFields`: `Array<Field>;`
+  * `where`: `string` | `null;`
+
+       }
+            ```
+
+ **Return value**: `string`
+
+   Any "extra" SQL to add onto the end of the `UPDATE` statement.
+   Most connection drivers will usually use this for a `RETURNING` clause.
 
 
 <br>
@@ -1640,6 +2225,30 @@ Sort the table joins into a predictable order.
 
  **See also**: [SQLQueryGeneratorBase.getJoinTableInfoFromQueryContexts](./SQLQueryGeneratorBase#method-getJoinTableInfoFromQueryContexts)
 
+
+
+<br>
+
+### **<a name="method-toConnectionString"></a>method `SQLQueryGeneratorBase::toConnectionString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3423)
+Convert the provided `queryEngine` into
+ a `SELECT` statement.
+
+ This is similar to a `toSQL` method in other ORMs.
+ It is usually called directly from the `queryEngine` itself,
+ i.e. `queryEngine.toString()` will call this method.
+
+ **Arguments**:
+  * `queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine)
+
+       The query engine to use to generate a `SELECT` statement.
+  * `options`?: `object`
+
+       Options for the operation. These are simply passed off to [SQLQueryGeneratorBase.generateSelectStatement](./SQLQueryGeneratorBase#method-generateSelectStatement).
+
+ **Return value**: `string`
+
+   A fully formatted `SELECT` statement, that was generated from
+   the provided `queryEngine`.
 
 
 <br>
