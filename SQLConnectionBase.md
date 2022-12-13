@@ -74,7 +74,7 @@ Low-level database method for escaping an identifier.
 ### **<a id="method-buildModelDataMapFromSelectResults"></a>method `SQLConnectionBase::buildModelDataMapFromSelectResults`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`result`: `{ rows: Array<any>; columns: Array<string>; }`,<br>): `{ [key: string]: Array<object> }`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-connection-base.js#L192)
 This method will take a `{ rows: Array<any>; columns: Array<string>; }` result from
  a `SELECT` statement, and build a map of model data and sub-model data
- to be later turned into model instances by [SQLConnectionBase.buildModelsFromModelDataMap](./SQLConnectionBase#method-buildModelsFromModelDataMap).
+ to be later turned into model instances by [SQLConnectionBase.buildModelsFromModelDataMap](./SQLConnectionBase#user-content-method-buildModelsFromModelDataMap).
 
  **Arguments**:
   * `queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine)
@@ -94,14 +94,14 @@ This method will take a `{ rows: Array<any>; columns: Array<string>; }` result f
    another mapped object that represents "sub-models" that are "owned" by the model that has this
    special key. This is used when projecting and loading "related models" during a load operation.
 
- **See also**: [SQLConnectionBase.buildModelsFromModelDataMap](./SQLConnectionBase#method-buildModelsFromModelDataMap)
+ **See also**: [SQLConnectionBase.buildModelsFromModelDataMap](./SQLConnectionBase#user-content-method-buildModelsFromModelDataMap)
 
 
 
 <br>
 
 ### **<a id="method-buildModelsFromModelDataMap"></a>method `SQLConnectionBase::buildModelsFromModelDataMap`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`modelDataMap`: `{ [key: string]: Array<object> }`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`callback`?: (RootModel: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model), model: [Model](https://github.com/th317erd/mythix-orm/wiki/Model)) => [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>): Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)>** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-connection-base.js#L397)
-Take the result from a [SQLConnectionBase.buildModelDataMapFromSelectResults](./SQLConnectionBase#method-buildModelDataMapFromSelectResults) call
+Take the result from a [SQLConnectionBase.buildModelDataMapFromSelectResults](./SQLConnectionBase#user-content-method-buildModelDataMapFromSelectResults) call
  and instantiate all models defined by the model attribute map.
 
  **Arguments**:
@@ -110,7 +110,7 @@ Take the result from a [SQLConnectionBase.buildModelDataMapFromSelectResults](./
        The query engine that was used to generate the `SELECT` statement that returned these results.
   * `modelDataMap`: `{ [key: string]: Array<object> }`
 
-       The result from a call to [SQLConnectionBase.buildModelDataMapFromSelectResults](./SQLConnectionBase#method-buildModelDataMapFromSelectResults).
+       The result from a call to [SQLConnectionBase.buildModelDataMapFromSelectResults](./SQLConnectionBase#user-content-method-buildModelDataMapFromSelectResults).
   * `callback`?: (RootModel: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model), model: [Model](https://github.com/th317erd/mythix-orm/wiki/Model)) => [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
 
        A callback that is called for each *root model* instance created from the provided `modelDataMap`.
@@ -124,7 +124,7 @@ Take the result from a [SQLConnectionBase.buildModelDataMapFromSelectResults](./
    An array of all fully-instantiated "root models" returned from the `SELECT` query, including
    any "sub-models" that were loaded along-side them. All models will be marked "clean".
 
- **See also**: [SQLConnectionBase.buildModelDataMapFromSelectResults](./SQLConnectionBase#method-buildModelDataMapFromSelectResults)
+ **See also**: [SQLConnectionBase.buildModelDataMapFromSelectResults](./SQLConnectionBase#user-content-method-buildModelDataMapFromSelectResults)
 
 
 
@@ -204,7 +204,7 @@ Given a `Map` or an `Array` from a projection field-set, find all matching
   * `projectionFieldMap`: `Map<string, string>` | `Array<string>`
 
        A set of projected fields, as a `Map` or an `Array`. A `Map` type will usually be generated
-            by [SQLQueryGeneratorBase.getProjectedFields](./SQLQueryGeneratorBase#method-getProjectedFields). The `Map` is expected
+            by [SQLQueryGeneratorBase.getProjectedFields](./SQLQueryGeneratorBase#user-content-method-getProjectedFields). The `Map` is expected
             to have fully qualified field names and expanded literal strings as keys, with
             the projected database fields (or literals) in database format for values. As
             an `Array` type, this should be a list of fully qualified field names, or expanded

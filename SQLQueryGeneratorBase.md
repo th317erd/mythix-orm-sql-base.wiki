@@ -532,7 +532,7 @@ Generate a column definition for use inside a `CREATE TABLE`
   * `options`?: `object`
 
        Options for the operation. These are simply passed off to other generate
-            methods that are used internally, such as [SQLQueryGeneratorBase.getEscapedColumnName](./SQLQueryGeneratorBase#method-getEscapedColumnName),
+            methods that are used internally, such as [SQLQueryGeneratorBase.getEscapedColumnName](./SQLQueryGeneratorBase#user-content-method-getEscapedColumnName),
             and [Type.toConnectionType](https://github.com/th317erd/mythix-orm/wiki/Type#method-toConnectionType)
             for stringifying the column's type. There may be connection-specific options that
             can be supplied as well.
@@ -568,7 +568,7 @@ Generate zero or more `CREATE INDEX` statements,
        The field to generate indexes for, using the `index` property of this field.
   * `options`?: `object`
 
-       Options for the operation. These options are passed off to [SQLQueryGeneratorBase.generateCreateIndexStatement](./SQLQueryGeneratorBase#method-generateCreateIndexStatement)
+       Options for the operation. These options are passed off to [SQLQueryGeneratorBase.generateCreateIndexStatement](./SQLQueryGeneratorBase#user-content-method-generateCreateIndexStatement)
             to generate each `CREATE INDEX` statement.
 
  **Return value**: `Array<string>`
@@ -677,7 +677,7 @@ Generate a full `CREATE TABLE` statement using
    Return a fully formatted `CREATE TABLE` statement, to create
    the table defined by the provided `Model`.
 
- **See also**: [SQLQueryGeneratorBase.generateColumnDeclarationStatement](./SQLQueryGeneratorBase#method-generateColumnDeclarationStatement), [SQLQueryGeneratorBase.generateCreateTableStatementInnerTail](./SQLQueryGeneratorBase#method-generateCreateTableStatementInnerTail)
+ **See also**: [SQLQueryGeneratorBase.generateColumnDeclarationStatement](./SQLQueryGeneratorBase#user-content-method-generateColumnDeclarationStatement), [SQLQueryGeneratorBase.generateCreateTableStatementInnerTail](./SQLQueryGeneratorBase#user-content-method-generateCreateTableStatementInnerTail)
 
 
 
@@ -719,7 +719,7 @@ Generate an "inner tail" for a `CREATE TABLE`
    is returned by this method, which will be added to the `CREATE TABLE`
    statement (inside its parenthesis).
 
- **See also**: [SQLQueryGeneratorBase.generateForeignKeyConstraint](./SQLQueryGeneratorBase#method-generateForeignKeyConstraint)
+ **See also**: [SQLQueryGeneratorBase.generateForeignKeyConstraint](./SQLQueryGeneratorBase#user-content-method-generateForeignKeyConstraint)
 
 
 
@@ -762,7 +762,7 @@ Generate an "outer tail" for a `CREATE TABLE`
    statement, or executed separately after the `CREATE TABLE` statement is
    executed--depending on the underlying database.
 
- **See also**: [SQLQueryGeneratorBase.generateColumnIndexes](./SQLQueryGeneratorBase#method-generateColumnIndexes)
+ **See also**: [SQLQueryGeneratorBase.generateColumnIndexes](./SQLQueryGeneratorBase#user-content-method-generateColumnIndexes)
 
 
 
@@ -876,7 +876,7 @@ Generate a `DROP INDEX` statement.
 
  This will generate a `DROP INDEX` statement, using the provided
  `indexFieldNames` to generate the name of the index to be dropped.
- The provided `indexFieldNames` are passed off to [SQLQueryGeneratorBase.generateIndexName](./SQLQueryGeneratorBase#method-generateIndexName)
+ The provided `indexFieldNames` are passed off to [SQLQueryGeneratorBase.generateIndexName](./SQLQueryGeneratorBase#user-content-method-generateIndexName)
  to get the name of the index to drop.
 
  **Arguments**:
@@ -908,11 +908,11 @@ Generate a `DROP INDEX` statement.
 
    Return a fully formatted `DROP INDEX` statement for the fields (columns)
    requested. An empty string will be returned if `indexFieldNames` is empty,
-   or contains no valid field names. [SQLQueryGeneratorBase.generateIndexName](./SQLQueryGeneratorBase#method-generateIndexName) is called
+   or contains no valid field names. [SQLQueryGeneratorBase.generateIndexName](./SQLQueryGeneratorBase#user-content-method-generateIndexName) is called
    with the provided `indexFieldNames` to generate the name of the index that should
    be dropped.
 
- **See also**: [SQLQueryGeneratorBase.generateIndexName](./SQLQueryGeneratorBase#method-generateIndexName)
+ **See also**: [SQLQueryGeneratorBase.generateIndexName](./SQLQueryGeneratorBase#user-content-method-generateIndexName)
 
 
 
@@ -960,7 +960,7 @@ Generate foreign key constraints for a column
   * `options`?: `object`
 
        Options for the operation. These options are simply passed through to any
-            [SQLQueryGeneratorBase.getEscapedColumnName](./SQLQueryGeneratorBase#method-getEscapedColumnName), or [SQLQueryGeneratorBase.getEscapedTableName](./SQLQueryGeneratorBase#method-getEscapedTableName)
+            [SQLQueryGeneratorBase.getEscapedColumnName](./SQLQueryGeneratorBase#user-content-method-getEscapedColumnName), or [SQLQueryGeneratorBase.getEscapedTableName](./SQLQueryGeneratorBase#user-content-method-getEscapedTableName)
             calls that are made internally by this method.
 
  **Return value**: `string`
@@ -990,7 +990,7 @@ Generate a table join statement, such as
             i.e. `INNER JOIN "table_name"`.
   * `options`?: `object`
 
-       Options to provide to [SQLQueryGeneratorBase.getEscapedTableName](./SQLQueryGeneratorBase#method-getEscapedTableName) for the operation.
+       Options to provide to [SQLQueryGeneratorBase.getEscapedTableName](./SQLQueryGeneratorBase#user-content-method-getEscapedTableName) for the operation.
 
  **Return value**: `string`
 
@@ -1015,7 +1015,7 @@ Generate both a `GROUP BY` and `HAVING` clause
   * `options`?: `object`
 
        Options for the operation. These options are simply passed through to the
-            [SQLQueryGeneratorBase.generateGroupByClause](./SQLQueryGeneratorBase#method-generateGroupByClause) and [SQLQueryGeneratorBase.generateHavingClause](./SQLQueryGeneratorBase#method-generateHavingClause)
+            [SQLQueryGeneratorBase.generateGroupByClause](./SQLQueryGeneratorBase#user-content-method-generateGroupByClause) and [SQLQueryGeneratorBase.generateHavingClause](./SQLQueryGeneratorBase#user-content-method-generateHavingClause)
             internal calls this method makes.
 
  **Return value**: `string`
@@ -1024,7 +1024,7 @@ Generate both a `GROUP BY` and `HAVING` clause
    will be returned if there is no `GROUP_BY` operation specified on the `queryEngine`
    provided.
 
- **See also**: [SQLQueryGeneratorBase.generateGroupByClause](./SQLQueryGeneratorBase#method-generateGroupByClause), [SQLQueryGeneratorBase.generateHavingClause](./SQLQueryGeneratorBase#method-generateHavingClause)
+ **See also**: [SQLQueryGeneratorBase.generateGroupByClause](./SQLQueryGeneratorBase#user-content-method-generateGroupByClause), [SQLQueryGeneratorBase.generateHavingClause](./SQLQueryGeneratorBase#user-content-method-generateHavingClause)
 
 
 
@@ -1060,7 +1060,7 @@ Generate a `GROUP BY` clause, listing all columns
 Generate a `HAVING` clause to be used in combination with a
  `GROUP BY` clause.
 
- This simple calls [SQLQueryGeneratorBase.generateSelectWhereConditions](./SQLQueryGeneratorBase#method-generateSelectWhereConditions)
+ This simple calls [SQLQueryGeneratorBase.generateSelectWhereConditions](./SQLQueryGeneratorBase#user-content-method-generateSelectWhereConditions)
  on the provided `queryEngine`, and if there is a result, wraps the conditions generated
  inside a `HAVING (...)` clause. If no conditions are generated, then an empty string will
  be returned instead.
@@ -1072,14 +1072,14 @@ Generate a `HAVING` clause to be used in combination with a
   * `options`?: `object`
 
        Options for the operation. These options are simply passed through to the
-            [SQLQueryGeneratorBase.generateSelectWhereConditions](./SQLQueryGeneratorBase#method-generateSelectWhereConditions) call.
+            [SQLQueryGeneratorBase.generateSelectWhereConditions](./SQLQueryGeneratorBase#user-content-method-generateSelectWhereConditions) call.
 
  **Return value**: `string`
 
    A `HAVING (...)` clause if conditions were found on the provided `queryEngine`, or
    an empty string if no conditions were found.
 
- **See also**: [SQLQueryGeneratorBase.generateSelectWhereConditions](./SQLQueryGeneratorBase#method-generateSelectWhereConditions)
+ **See also**: [SQLQueryGeneratorBase.generateSelectWhereConditions](./SQLQueryGeneratorBase#user-content-method-generateSelectWhereConditions)
 
 
 
@@ -1261,7 +1261,7 @@ Generate multiple rows of comma-separated values for
    and where `values` is the list of row-values to insert into the table, i.e.
    `(value1,value2,value3),(value1,value2,value3),...`.
 
- **See also**: [SQLQueryGeneratorBase.generateInsertFieldValuesFromModel](./SQLQueryGeneratorBase#method-generateInsertFieldValuesFromModel)
+ **See also**: [SQLQueryGeneratorBase.generateInsertFieldValuesFromModel](./SQLQueryGeneratorBase#user-content-method-generateInsertFieldValuesFromModel)
 
 
 
@@ -1269,7 +1269,7 @@ Generate multiple rows of comma-separated values for
 
 ### **<a id="method-generateJoinOnTableQueryConditions"></a>method `SQLQueryGeneratorBase::generateJoinOnTableQueryConditions`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`joinInfos`: `Array<TableJoinInformation>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L1081)
 Take the join table information from a call to
- [SQLQueryGeneratorBase.getJoinTableInfoFromQueryContexts](./SQLQueryGeneratorBase#method-getJoinTableInfoFromQueryContexts)
+ [SQLQueryGeneratorBase.getJoinTableInfoFromQueryContexts](./SQLQueryGeneratorBase#user-content-method-getJoinTableInfoFromQueryContexts)
  and generate all table-join conditions for the two
  tables being joined.
 
@@ -1293,7 +1293,7 @@ Take the join table information from a call to
    The full list of conditions for joining the tables together, i.e.
    `INNER JOIN "roles" ON "users"."id" = "roles"."userID" OR "users"."fullName" = "roles"."userFullName"`.
 
- **See also**: [SQLQueryGeneratorBase.getJoinTableInfoFromQueryContexts](./SQLQueryGeneratorBase#method-getJoinTableInfoFromQueryContexts)
+ **See also**: [SQLQueryGeneratorBase.getJoinTableInfoFromQueryContexts](./SQLQueryGeneratorBase#user-content-method-getJoinTableInfoFromQueryContexts)
 
 
 
@@ -1390,8 +1390,8 @@ Generate a `RETURNING` clause for `UPDATE`
        Options for the operation.
   * `context`: `object`
 
-       The same `context` that is provided to [SQLQueryGeneratorBase.generateInsertStatementTail](./SQLQueryGeneratorBase#method-generateInsertStatementTail) or
-            [SQLQueryGeneratorBase.generateUpdateStatementTail](./SQLQueryGeneratorBase#method-generateUpdateStatementTail), depending on if this is an
+       The same `context` that is provided to [SQLQueryGeneratorBase.generateInsertStatementTail](./SQLQueryGeneratorBase#user-content-method-generateInsertStatementTail) or
+            [SQLQueryGeneratorBase.generateUpdateStatementTail](./SQLQueryGeneratorBase#user-content-method-generateUpdateStatementTail), depending on if this is an
             insert or update operation.
 
  **Return value**: `string`
@@ -1400,7 +1400,7 @@ Generate a `RETURNING` clause for `UPDATE`
    or `INSERT` statement. If no fields are found for this clause,
    then an empty string will be returned.
 
- **See also**: [SQLQueryGeneratorBase.generateInsertStatementTail](./SQLQueryGeneratorBase#method-generateInsertStatementTail), [SQLQueryGeneratorBase.generateUpdateStatementTail](./SQLQueryGeneratorBase#method-generateUpdateStatementTail), [SQLQueryGeneratorBase._collectRemoteReturningFields](./SQLQueryGeneratorBase#method-_collectRemoteReturningFields)
+ **See also**: [SQLQueryGeneratorBase.generateInsertStatementTail](./SQLQueryGeneratorBase#user-content-method-generateInsertStatementTail), [SQLQueryGeneratorBase.generateUpdateStatementTail](./SQLQueryGeneratorBase#user-content-method-generateUpdateStatementTail), [SQLQueryGeneratorBase._collectRemoteReturningFields](./SQLQueryGeneratorBase#user-content-method-_collectRemoteReturningFields)
 
 
 
@@ -1431,7 +1431,7 @@ Given a table-join query operation, such as `User.where.id.EQ(Role.where.userID)
   * `operator`: `string`
 
        The [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine) operator to join the
-            table columns on... i.e. `EQ`. This will be passed through [SQLQueryGeneratorBase.generateSelectQueryOperatorFromQueryEngineOperator](./SQLQueryGeneratorBase#method-generateSelectQueryOperatorFromQueryEngineOperator)
+            table columns on... i.e. `EQ`. This will be passed through [SQLQueryGeneratorBase.generateSelectQueryOperatorFromQueryEngineOperator](./SQLQueryGeneratorBase#user-content-method-generateSelectQueryOperatorFromQueryEngineOperator)
             to get the related SQL operator for the condition.
   * `options`?: `object`
 
@@ -1520,7 +1520,7 @@ Generate a field projection for a `SELECT` statement.
   * `projectedFields`?: `Map<string, string>`
 
        Provide the projected fields if they are already known, instead of compiling them
-            again via a call to [SQLQueryGeneratorBase.getProjectedFields](./SQLQueryGeneratorBase#method-getProjectedFields).
+            again via a call to [SQLQueryGeneratorBase.getProjectedFields](./SQLQueryGeneratorBase#user-content-method-getProjectedFields).
 
  **Return value**: `string`
 
@@ -1550,7 +1550,7 @@ Generate the SQL syntax needed to join all tables in the operation.
    A complete join of all tables in the operation that are being joined, including
    the conditions used to join each table.
 
- **See also**: [SQLQueryGeneratorBase.getJoinTableInfoFromQueryContexts](./SQLQueryGeneratorBase#method-getJoinTableInfoFromQueryContexts)
+ **See also**: [SQLQueryGeneratorBase.getJoinTableInfoFromQueryContexts](./SQLQueryGeneratorBase#user-content-method-getJoinTableInfoFromQueryContexts)
 
 
 
@@ -1911,17 +1911,17 @@ Escape a field name, usually for a projection alias.
 
 ### **<a id="method-getEscapedModelFields"></a>method `SQLQueryGeneratorBase::getEscapedModelFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `object`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L200)
 Pass all non-virtual model fields through
- [SQLQueryGeneratorBase.getEscapedFieldName](./SQLQueryGeneratorBase#method-getEscapedFieldName),
- [SQLQueryGeneratorBase.getEscapedColumnName](./SQLQueryGeneratorBase#method-getEscapedColumnName),
- or [SQLQueryGeneratorBase.getEscapedProjectionName](./SQLQueryGeneratorBase#method-getEscapedProjectionName).
+ [SQLQueryGeneratorBase.getEscapedFieldName](./SQLQueryGeneratorBase#user-content-method-getEscapedFieldName),
+ [SQLQueryGeneratorBase.getEscapedColumnName](./SQLQueryGeneratorBase#user-content-method-getEscapedColumnName),
+ or [SQLQueryGeneratorBase.getEscapedProjectionName](./SQLQueryGeneratorBase#user-content-method-getEscapedProjectionName).
 
  This method is used to bulk-escape all model fields, using one
  of the methods listed above. If the `asProjection` `options` is
- used, then all fields will be escaped using [SQLQueryGeneratorBase.getEscapedProjectionName](./SQLQueryGeneratorBase#method-getEscapedProjectionName).
+ used, then all fields will be escaped using [SQLQueryGeneratorBase.getEscapedProjectionName](./SQLQueryGeneratorBase#user-content-method-getEscapedProjectionName).
  If the `asColumn` `options` is used, then escape all fields using
- [SQLQueryGeneratorBase.getEscapedColumnName](./SQLQueryGeneratorBase#method-getEscapedColumnName). Otherwise,
+ [SQLQueryGeneratorBase.getEscapedColumnName](./SQLQueryGeneratorBase#user-content-method-getEscapedColumnName). Otherwise,
  if no `options` are specified, then escape all model fields using
- [SQLQueryGeneratorBase.getEscapedFieldName](./SQLQueryGeneratorBase#method-getEscapedFieldName) instead.
+ [SQLQueryGeneratorBase.getEscapedFieldName](./SQLQueryGeneratorBase#user-content-method-getEscapedFieldName) instead.
 
  **Arguments**:
   * `Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model)
@@ -1932,8 +1932,8 @@ Pass all non-virtual model fields through
        Options for the operation.
        | Option | Type | Default Value | Description |
        | ------ | ---- | ------------- | ----------- |
-       | `asProjection` | `boolean` | `false` | If `true`, then use [SQLQueryGeneratorBase.getEscapedProjectionName](./SQLQueryGeneratorBase#method-getEscapedProjectionName) to escape the model's fields. |
-       | `asColumn` | `boolean` | `false` | If `true`, then use [SQLQueryGeneratorBase.getEscapedColumnName](./SQLQueryGeneratorBase#method-getEscapedColumnName) to escape the model's fields. |
+       | `asProjection` | `boolean` | `false` | If `true`, then use [SQLQueryGeneratorBase.getEscapedProjectionName](./SQLQueryGeneratorBase#user-content-method-getEscapedProjectionName) to escape the model's fields. |
+       | `asColumn` | `boolean` | `false` | If `true`, then use [SQLQueryGeneratorBase.getEscapedColumnName](./SQLQueryGeneratorBase#user-content-method-getEscapedColumnName) to escape the model's fields. |
        | `noProjectionAliases` | `boolean` | `false` | If `true`, then escape only the column name, and don't include the alias for the projection. |
        | `columnNameOnly` | `boolean` | `false` | If `true`, then escape only the column name, and don't include the name of the table. |
        | `columnNamePrefix` | `string` | `''` | Prefix the column name with this value before escaping it. |
@@ -1953,7 +1953,7 @@ Given a field, escape it for the projection,
 
  For example, given the field `User.fields.id`, return
  the projected field with an alias: `"users"."id" AS "User:id"`.
- By default, this will use [SQLQueryGeneratorBase.getEscapedFieldName](./SQLQueryGeneratorBase#method-getEscapedFieldName)
+ By default, this will use [SQLQueryGeneratorBase.getEscapedFieldName](./SQLQueryGeneratorBase#user-content-method-getEscapedFieldName)
  for the alias, unless the `as` `options` is provided. If `as`
  is provided to the `options`, then use that as the literal field
  alias instead.
@@ -2141,8 +2141,8 @@ Get the field projection for the operation taking place.
 
        Options for the operation. These options aren't used directly by this method,
             but instead are passed off to the sub-methods that are called to complete the
-            operation, such as the `toString` method for literals, the [SQLQueryGeneratorBase.getQueryEngineOrder](./SQLQueryGeneratorBase#method-getQueryEngineOrder)
-            to get the field ordering, and to the [SQLQueryGeneratorBase.getEscapedProjectionName](./SQLQueryGeneratorBase#method-getEscapedProjectionName) to
+            operation, such as the `toString` method for literals, the [SQLQueryGeneratorBase.getQueryEngineOrder](./SQLQueryGeneratorBase#user-content-method-getQueryEngineOrder)
+            to get the field ordering, and to the [SQLQueryGeneratorBase.getEscapedProjectionName](./SQLQueryGeneratorBase#user-content-method-getEscapedProjectionName) to
             project the fields.
   * `asMap`: `boolean`
 
@@ -2184,12 +2184,12 @@ Get the `ORDER` clause from the provided [QueryEngine](https://github.com/th317e
 <br>
 
 ### **<a id="method-prepareArrayValuesForSQL"></a>method `SQLQueryGeneratorBase::prepareArrayValuesForSQL`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`array`,<br>)** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L693)
-A convenience method that proxies to [SQLConnectionBase.prepareArrayValuesForSQL](./SQLConnectionBase#method-prepareArrayValuesForSQL).
+A convenience method that proxies to [SQLConnectionBase.prepareArrayValuesForSQL](./SQLConnectionBase#user-content-method-prepareArrayValuesForSQL).
 
  **Arguments**:
   * `array`
 
- **See also**: [SQLConnectionBase.prepareArrayValuesForSQL](./SQLConnectionBase#method-prepareArrayValuesForSQL)
+ **See also**: [SQLConnectionBase.prepareArrayValuesForSQL](./SQLConnectionBase#user-content-method-prepareArrayValuesForSQL)
 
 
 
@@ -2223,7 +2223,7 @@ Sort the table joins into a predictable order.
    An array of model names, sorted in order, used as "ordered keys"
    into the provided `Map` to generate the table-joins for the query.
 
- **See also**: [SQLQueryGeneratorBase.getJoinTableInfoFromQueryContexts](./SQLQueryGeneratorBase#method-getJoinTableInfoFromQueryContexts)
+ **See also**: [SQLQueryGeneratorBase.getJoinTableInfoFromQueryContexts](./SQLQueryGeneratorBase#user-content-method-getJoinTableInfoFromQueryContexts)
 
 
 
@@ -2243,7 +2243,7 @@ Convert the provided `queryEngine` into
        The query engine to use to generate a `SELECT` statement.
   * `options`?: `object`
 
-       Options for the operation. These are simply passed off to [SQLQueryGeneratorBase.generateSelectStatement](./SQLQueryGeneratorBase#method-generateSelectStatement).
+       Options for the operation. These are simply passed off to [SQLQueryGeneratorBase.generateSelectStatement](./SQLQueryGeneratorBase#user-content-method-generateSelectStatement).
 
  **Return value**: `string`
 
