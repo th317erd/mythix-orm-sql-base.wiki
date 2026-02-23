@@ -32,7 +32,7 @@ Convert an [AverageLiteral](https://github.com/th317erd/mythix-orm/wiki/AverageL
 
 <br>
 
-### **<a id="method-_collectRemoteReturningFields"></a>method `SQLQueryGeneratorBase::_collectRemoteReturningFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Array<string>`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2937)
+### **<a id="method-_collectRemoteReturningFields"></a>method `SQLQueryGeneratorBase::_collectRemoteReturningFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Array<string>`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2924)
 Iterate all fields of the provided `Model`, and
  collect and return all fields that have a `defaultValue`
  with the `remote` flag set. The `remote` flag on
@@ -283,7 +283,7 @@ Format a `LIKE` or `NOT LIKE` value.
 
 <br>
 
-### **<a id="method-generateAddColumnStatement"></a>method `SQLQueryGeneratorBase::generateAddColumnStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3405)
+### **<a id="method-generateAddColumnStatement"></a>method `SQLQueryGeneratorBase::generateAddColumnStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3392)
 Generate an `ALTER TABLE ... ADD COLUMN` statement.
 
  **Arguments**:
@@ -307,7 +307,7 @@ Generate an `ALTER TABLE ... ADD COLUMN` statement.
 
 <br>
 
-### **<a id="method-generateAlterColumnChangePrimaryKeyConstraintStatement"></a>method `SQLQueryGeneratorBase::generateAlterColumnChangePrimaryKeyConstraintStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3232)
+### **<a id="method-generateAlterColumnChangePrimaryKeyConstraintStatement"></a>method `SQLQueryGeneratorBase::generateAlterColumnChangePrimaryKeyConstraintStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3219)
 Generate an `ALTER TABLE` statement to add or remove
  a `PRIMARY KEY` constraint on the specified `field`.
 
@@ -332,7 +332,7 @@ Generate an `ALTER TABLE` statement to add or remove
 
 <br>
 
-### **<a id="method-generateAlterColumnChangeTypeStatement"></a>method `SQLQueryGeneratorBase::generateAlterColumnChangeTypeStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newFieldType`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3207)
+### **<a id="method-generateAlterColumnChangeTypeStatement"></a>method `SQLQueryGeneratorBase::generateAlterColumnChangeTypeStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newFieldType`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3194)
 Generate an `ALTER TABLE` statement to change the
  type of the `field` specified.
 
@@ -361,7 +361,7 @@ Generate an `ALTER TABLE` statement to change the
 
 <br>
 
-### **<a id="method-generateAlterColumnChangeUniqueConstraintStatement"></a>method `SQLQueryGeneratorBase::generateAlterColumnChangeUniqueConstraintStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3260)
+### **<a id="method-generateAlterColumnChangeUniqueConstraintStatement"></a>method `SQLQueryGeneratorBase::generateAlterColumnChangeUniqueConstraintStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3247)
 Generate an `ALTER TABLE` statement to add or remove
  a `UNIQUE` constraint on the specified `field`.
 
@@ -386,7 +386,7 @@ Generate an `ALTER TABLE` statement to add or remove
 
 <br>
 
-### **<a id="method-generateAlterColumnRenameStatement"></a>method `SQLQueryGeneratorBase::generateAlterColumnRenameStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3122)
+### **<a id="method-generateAlterColumnRenameStatement"></a>method `SQLQueryGeneratorBase::generateAlterColumnRenameStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3109)
 Generate an `ALTER TABLE ... RENAME COLUMN` statement.
 
  **Arguments**:
@@ -410,7 +410,7 @@ Generate an `ALTER TABLE ... RENAME COLUMN` statement.
 
 <br>
 
-### **<a id="method-generateAlterColumnSetDefaultStatement"></a>method `SQLQueryGeneratorBase::generateAlterColumnSetDefaultStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newDefaultValue`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3176)
+### **<a id="method-generateAlterColumnSetDefaultStatement"></a>method `SQLQueryGeneratorBase::generateAlterColumnSetDefaultStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newDefaultValue`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3163)
 Generate an `ALTER TABLE` statement to add or remove
  a `DEFAULT` value for the specified `field`.
 
@@ -440,7 +440,7 @@ Generate an `ALTER TABLE` statement to add or remove
 
 <br>
 
-### **<a id="method-generateAlterColumnSetOrDropNullConstraintStatement"></a>method `SQLQueryGeneratorBase::generateAlterColumnSetOrDropNullConstraintStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3147)
+### **<a id="method-generateAlterColumnSetOrDropNullConstraintStatement"></a>method `SQLQueryGeneratorBase::generateAlterColumnSetOrDropNullConstraintStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newField`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3134)
 Generate an `ALTER TABLE` statement to add or remove
  a `NOT NULL` constraint on the specified `field`.
 
@@ -465,7 +465,7 @@ Generate an `ALTER TABLE` statement to add or remove
 
 <br>
 
-### **<a id="method-generateAlterColumnStatements"></a>method `SQLQueryGeneratorBase::generateAlterColumnStatements`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newFieldAttributes`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `Array<string>`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3294)
+### **<a id="method-generateAlterColumnStatements"></a>method `SQLQueryGeneratorBase::generateAlterColumnStatements`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newFieldAttributes`: `object` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `Array<string>`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3281)
 Generate multiple `ALTER TABLE` statements to change the
  `field` provided to match the `newFieldAttributes` provided.
 
@@ -496,7 +496,7 @@ Generate multiple `ALTER TABLE` statements to change the
 
 <br>
 
-### **<a id="method-generateAlterTableStatement"></a>method `SQLQueryGeneratorBase::generateAlterTableStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newModelAttributes`: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Array<string>`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3068)
+### **<a id="method-generateAlterTableStatement"></a>method `SQLQueryGeneratorBase::generateAlterTableStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newModelAttributes`: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Array<string>`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3055)
 Generate an `ALTER TABLE` statement
  to rename the table.
 
@@ -519,7 +519,7 @@ Generate an `ALTER TABLE` statement
 
 <br>
 
-### **<a id="method-generateColumnDeclarationStatement"></a>method `SQLQueryGeneratorBase::generateColumnDeclarationStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2314)
+### **<a id="method-generateColumnDeclarationStatement"></a>method `SQLQueryGeneratorBase::generateColumnDeclarationStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2301)
 Generate a column definition for use inside a `CREATE TABLE`
  statement, or an `ALTER TABLE` statement. The generated
  column definition will include any `DEFAULT` defined, as well
@@ -660,7 +660,7 @@ Generate a `CREATE INDEX` statement.
 
 <br>
 
-### **<a id="method-generateCreateTableStatement"></a>method `SQLQueryGeneratorBase::generateCreateTableStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2369)
+### **<a id="method-generateCreateTableStatement"></a>method `SQLQueryGeneratorBase::generateCreateTableStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2356)
 Generate a full `CREATE TABLE` statement using
  the provided `Model` and its fields.
 
@@ -687,7 +687,7 @@ Generate a full `CREATE TABLE` statement using
 
 <br>
 
-### **<a id="method-generateCreateTableStatementInnerTail"></a>method `SQLQueryGeneratorBase::generateCreateTableStatementInnerTail`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Array<string>`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2219)
+### **<a id="method-generateCreateTableStatementInnerTail"></a>method `SQLQueryGeneratorBase::generateCreateTableStatementInnerTail`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Array<string>`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2206)
 Generate an "inner tail" for a `CREATE TABLE`
  statement.
 
@@ -729,7 +729,7 @@ Generate an "inner tail" for a `CREATE TABLE`
 
 <br>
 
-### **<a id="method-generateCreateTableStatementOuterTail"></a>method `SQLQueryGeneratorBase::generateCreateTableStatementOuterTail`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Array<string>`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2273)
+### **<a id="method-generateCreateTableStatementOuterTail"></a>method `SQLQueryGeneratorBase::generateCreateTableStatementOuterTail`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Array<string>`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2260)
 Generate an "outer tail" for a `CREATE TABLE`
  statement.
 
@@ -772,7 +772,7 @@ Generate an "outer tail" for a `CREATE TABLE`
 
 <br>
 
-### **<a id="method-generateDeleteStatement"></a>method `SQLQueryGeneratorBase::generateDeleteStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`modelsOrQueryEngine`?: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)> | [Model](https://github.com/th317erd/mythix-orm/wiki/Model) | [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2847)
+### **<a id="method-generateDeleteStatement"></a>method `SQLQueryGeneratorBase::generateDeleteStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`modelsOrQueryEngine`?: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)> | [Model](https://github.com/th317erd/mythix-orm/wiki/Model) | [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2834)
 Generate a `DELETE` statement to delete rows from
  the table defined by `Model`, either by using a
  query provided by the user, or by generating a query
@@ -816,7 +816,7 @@ Generate a `DELETE` statement to delete rows from
 
 <br>
 
-### **<a id="method-generateDeleteStatementReturningClause"></a>method `SQLQueryGeneratorBase::generateDeleteStatementReturningClause`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`pkField`: `undefined` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`escapedColumnName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2805)
+### **<a id="method-generateDeleteStatementReturningClause"></a>method `SQLQueryGeneratorBase::generateDeleteStatementReturningClause`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`pkField`: `undefined` | [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`escapedColumnName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2792)
 Generate a `RETURNING` clause for a `DELETE` statement.
 
  **Arguments**:
@@ -850,7 +850,7 @@ Generate a `RETURNING` clause for a `DELETE` statement.
 
 <br>
 
-### **<a id="method-generateDropColumnStatement"></a>method `SQLQueryGeneratorBase::generateDropColumnStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3100)
+### **<a id="method-generateDropColumnStatement"></a>method `SQLQueryGeneratorBase::generateDropColumnStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3087)
 Generate an `ALTER TABLE ... DROP COLUMN` statement.
 
  **Arguments**:
@@ -922,7 +922,7 @@ Generate a `DROP INDEX` statement.
 
 <br>
 
-### **<a id="method-generateDropTableStatement"></a>method `SQLQueryGeneratorBase::generateDropTableStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2115)
+### **<a id="method-generateDropTableStatement"></a>method `SQLQueryGeneratorBase::generateDropTableStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2102)
 Generate a `DROP TABLE` statement.
 
  **Arguments**:
@@ -944,7 +944,7 @@ Generate a `DROP TABLE` statement.
 
 <br>
 
-### **<a id="method-generateForeignKeyConstraint"></a>method `SQLQueryGeneratorBase::generateForeignKeyConstraint`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [ForeignKeyType](https://github.com/th317erd/mythix-orm/wiki/ForeignKeyType),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2152)
+### **<a id="method-generateForeignKeyConstraint"></a>method `SQLQueryGeneratorBase::generateForeignKeyConstraint`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](https://github.com/th317erd/mythix-orm/wiki/Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [ForeignKeyType](https://github.com/th317erd/mythix-orm/wiki/ForeignKeyType),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2139)
 Generate foreign key constraints for a column
  in a `CREATE TABLE` statement.
 
@@ -1130,7 +1130,7 @@ Generate an index name for creating an index on
 
 <br>
 
-### **<a id="method-generateInsertFieldValuesFromModel"></a>method `SQLQueryGeneratorBase::generateInsertFieldValuesFromModel`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`model`: [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `undefined` | `{ modelChanges: object; rowValues: string; }`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2428)
+### **<a id="method-generateInsertFieldValuesFromModel"></a>method `SQLQueryGeneratorBase::generateInsertFieldValuesFromModel`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`model`: [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `undefined` | `{ modelChanges: object; rowValues: string; }`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2415)
 Generate a comma-separated list of values for
  use in an `INSERT` statement.
 
@@ -1174,7 +1174,7 @@ Generate a comma-separated list of values for
 
 <br>
 
-### **<a id="method-generateInsertStatement"></a>method `SQLQueryGeneratorBase::generateInsertStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)> | [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2573)
+### **<a id="method-generateInsertStatement"></a>method `SQLQueryGeneratorBase::generateInsertStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)> | [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2560)
 Generate an `INSERT` statement, for inserting
  one or more model instances into the database.
 
@@ -1203,7 +1203,7 @@ Generate an `INSERT` statement, for inserting
 
 <br>
 
-### **<a id="method-generateInsertStatementTail"></a>method `SQLQueryGeneratorBase::generateInsertStatementTail`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)> | [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2550)
+### **<a id="method-generateInsertStatementTail"></a>method `SQLQueryGeneratorBase::generateInsertStatementTail`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)> | [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2537)
 Generate a "tail" for an `INSERT` statement.
 
  This method is provided to allow the connection
@@ -1238,7 +1238,7 @@ Generate a "tail" for an `INSERT` statement.
 
 <br>
 
-### **<a id="method-generateInsertValuesFromModels"></a>method `SQLQueryGeneratorBase::generateInsertValuesFromModels`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)> | [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `undefined` | `{ modelChanges: Array<object>; values: string; }`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2495)
+### **<a id="method-generateInsertValuesFromModels"></a>method `SQLQueryGeneratorBase::generateInsertValuesFromModels`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)> | [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `undefined` | `{ modelChanges: Array<object>; values: string; }`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2482)
 Generate multiple rows of comma-separated values for
  a bulk `INSERT` operation.
 
@@ -1370,7 +1370,7 @@ Generate an `ORDER BY` clause, listing all columns
 
 <br>
 
-### **<a id="method-generateReturningClause"></a>method `SQLQueryGeneratorBase::generateReturningClause`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)> | [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2989)
+### **<a id="method-generateReturningClause"></a>method `SQLQueryGeneratorBase::generateReturningClause`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: Array<[Model](https://github.com/th317erd/mythix-orm/wiki/Model)> | [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2976)
 Generate a `RETURNING` clause for `UPDATE`
  and `INSERT` statements.
 
@@ -1704,7 +1704,7 @@ Take a join type from a [QueryEngine](https://github.com/th317erd/mythix-orm/wik
 
 <br>
 
-### **<a id="method-generateTruncateTableStatement"></a>method `SQLQueryGeneratorBase::generateTruncateTableStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3049)
+### **<a id="method-generateTruncateTableStatement"></a>method `SQLQueryGeneratorBase::generateTruncateTableStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3036)
 Generate a `TRUNCATE TABLE` statement.
 
  **Arguments**:
@@ -1722,7 +1722,7 @@ Generate a `TRUNCATE TABLE` statement.
 
 <br>
 
-### **<a id="method-generateUpdateStatement"></a>method `SQLQueryGeneratorBase::generateUpdateStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`model`: `object` | [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`queryEngine`: `null` | [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2697)
+### **<a id="method-generateUpdateStatement"></a>method `SQLQueryGeneratorBase::generateUpdateStatement`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`model`: `object` | [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`queryEngine`: `null` | [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2684)
 Generate an `UPDATE` statement.
 
  Update statements in Mythix ORM generally take one of
@@ -1766,7 +1766,7 @@ Generate an `UPDATE` statement.
 
 <br>
 
-### **<a id="method-generateUpdateStatementTail"></a>method `SQLQueryGeneratorBase::generateUpdateStatementTail`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`model`: `object` | [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`queryEngine`: `QueryEngine` | `null;`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`escapedTableName`: `string;`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`modelChanges`: `Array<object>;`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`dirtyFields`: `Array<Field>;`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`where`: `string` | `null;`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2657)
+### **<a id="method-generateUpdateStatementTail"></a>method `SQLQueryGeneratorBase::generateUpdateStatementTail`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`model`: `object` | [Model](https://github.com/th317erd/mythix-orm/wiki/Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`queryEngine`: `QueryEngine` | `null;`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`escapedTableName`: `string;`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`modelChanges`: `Array<object>;`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`dirtyFields`: `Array<Field>;`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`where`: `string` | `null;`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L2644)
 Generate a "tail" for an `UPDATE` statement.
 
  This method is provided to allow the connection
@@ -2233,7 +2233,7 @@ Sort the table joins into a predictable order.
 
 <br>
 
-### **<a id="method-toConnectionString"></a>method `SQLQueryGeneratorBase::toConnectionString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3429)
+### **<a id="method-toConnectionString"></a>method `SQLQueryGeneratorBase::toConnectionString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`queryEngine`: [QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm-sql-base/blob/main/lib/sql-query-generator-base.js#L3416)
 Convert the provided `queryEngine` into
  a `SELECT` statement.
 

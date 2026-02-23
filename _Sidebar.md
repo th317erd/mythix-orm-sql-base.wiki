@@ -11,6 +11,8 @@
   * method [findAllFieldsFromFieldProjectionMap](./SQLConnectionBase#user-content-method-findAllFieldsFromFieldProjectionMap)
   * method [generateSavePointName](./SQLConnectionBase#user-content-method-generateSavePointName)
   * method [getUpdateOrDeleteChangeCount](./SQLConnectionBase#user-content-method-getUpdateOrDeleteChangeCount)
+  * method [isLimitSupportedInContext](./SQLConnectionBase#user-content-method-isLimitSupportedInContext)
+  * method [isOrderSupportedInContext](./SQLConnectionBase#user-content-method-isOrderSupportedInContext)
   * method [prepareArrayValuesForSQL](./SQLConnectionBase#user-content-method-prepareArrayValuesForSQL)
   * method [queryResultRowsToRawData](./SQLConnectionBase#user-content-method-queryResultRowsToRawData)
   * method [updateModelsFromResults](./SQLConnectionBase#user-content-method-updateModelsFromResults)
